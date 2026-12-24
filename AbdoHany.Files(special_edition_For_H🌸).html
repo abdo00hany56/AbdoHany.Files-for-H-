@@ -1,0 +1,3138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>AbdoHany.Files(special edition For H🌸) — نظرية المعاينة</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing Style Tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Non-Latin & RTL Font Stack */
+      --font-headline: 'Noto Sans Arabic', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Arabic', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: 0;
+      --label-tracking: 0;
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #785008;
+      --warning-bg: #fdf5da;
+      --error-bg: #fdeceb;
+      --petrol-soft: #eaf2f5;
+      --gold-soft: #f5e6c4;
+      --border-subtle-btn: #c8c4b8;
+      --focus: #1f4e5f;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(1.85rem, 1.35rem + 2.1vw, 2.85rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.1vw, 1.95rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* KaTeX & BiDi RTL safety */
+    .katex, .katex-display {
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: center;
+    }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: var(--space-sm) var(--space-md);
+      margin: var(--space-sm) 0;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    bdi {
+      unicode-bidi: isolate;
+    }
+    .ltr-inline {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+    }
+
+    /* Dossier Header & Treatments */
+    .dossier-header {
+      padding-top: var(--space-sm);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title-latin {
+      font-family: 'Source Serif 4', serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 72ch;
+      line-height: 1.55;
+    }
+
+    /* Overview Strip */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .index-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      direction: ltr;
+    }
+    .tag-chip {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .tag-chip--petrol {
+      background: var(--petrol-soft);
+      color: var(--secondary);
+    }
+    .tag-chip--positive {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .figure-card h3 {
+      margin: var(--space-xs) 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .figure-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    /* Progress Bar Strip */
+    .progress-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      margin-top: var(--space-md);
+    }
+    .progress-track {
+      flex: 1 1 220px;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .progress-checklist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.35rem 0.75rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-subtle-btn);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .check-pill:hover {
+      background: var(--surface-container-high);
+    }
+    .check-pill[aria-pressed="true"] {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Primary Two-Tab Switcher */
+    .mode-switcher-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .mode-tab-btn {
+      min-height: 54px;
+      padding: var(--space-md) var(--space-lg);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      transition: background-color var(--dur-short) var(--ease-in-out), box-shadow var(--dur-short) var(--ease-in-out);
+    }
+    .mode-tab-btn:hover {
+      background: var(--surface-container);
+    }
+    .mode-tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: 0 2px 0 var(--primary-container);
+    }
+    .mode-tab-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .mode-tab-sub {
+      font-size: 0.85rem;
+      opacity: 0.85;
+      font-weight: 400;
+    }
+    .mode-tab-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    /* Quick Jump Bar */
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    .jump-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-left: var(--space-xs);
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.35rem 0.8rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-subtle-btn);
+      border-radius: var(--rounded);
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .jump-link:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: grid;
+      gap: var(--space-2xl);
+      animation: fadePanel var(--dur-short) var(--ease-out);
+    }
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Chapter Sections */
+    .chapter-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .chapter-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+    .chapter-lead {
+      margin: 0;
+      color: var(--secondary);
+      font-weight: 600;
+      max-width: 68ch;
+    }
+
+    /* Topic Block */
+    .topic-block {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .topic-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .topic-title {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .prose-col {
+      max-width: 68ch;
+    }
+    .prose-col p {
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .prose-col ul, .prose-col ol {
+      margin: 0 0 var(--space-sm) 0;
+      padding-right: 1.4rem;
+    }
+    .prose-col li {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Callouts & Formula Grids */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .aside-box--petrol {
+      background: var(--petrol-soft);
+      border-top: 2px solid var(--secondary);
+    }
+    .aside-box--warning {
+      background: var(--warning-bg);
+      border-top: 2px solid var(--tertiary);
+    }
+    .aside-box--positive {
+      background: var(--positive-bg);
+      border-top: 2px solid var(--positive);
+    }
+    .aside-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .formula-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .formula-card-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--secondary);
+    }
+    .formula-condition {
+      font-size: 0.86rem;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: 0.3rem 0.6rem;
+      border-radius: var(--rounded);
+    }
+
+    /* Worked Textbook Examples */
+    .example-card {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-right: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .example-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .example-title {
+      margin: 0;
+      font-weight: 700;
+      color: var(--secondary);
+      font-size: 1rem;
+    }
+    .solution-steps {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+      font-variant-numeric: tabular-nums;
+    }
+    th {
+      text-align: right;
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: 0.65rem 0.85rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    td {
+      padding: 0.6rem 0.85rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Egyptian Tab Specific Cards */
+    .intuition-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .keyword-map-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      align-items: center;
+    }
+    .keyword-map-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Interactive Lab Section */
+    .lab-section {
+      display: grid;
+      gap: var(--space-xl);
+      padding-top: var(--space-lg);
+      border-top: 2px solid var(--outline);
+    }
+    .lab-container {
+      container-type: inline-size;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .lab-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (max-width: 680px) {
+      .lab-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Forms & Inputs (Labels Always Above) */
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .field-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .field-input, .field-select {
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border-subtle-btn);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .field-select {
+      padding-left: 2rem;
+    }
+    .field-input:focus-visible, .field-select:focus-visible {
+      border-color: var(--secondary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-subtle-btn);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .btn-gold:hover {
+      background: var(--gold-soft);
+      border-color: var(--tertiary);
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Result Output Panel */
+    .result-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .kpi-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--secondary);
+      direction: ltr;
+      text-align: right;
+      margin-top: 0.15rem;
+    }
+    .form-msg {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .form-msg--error {
+      background: var(--error-bg);
+      color: var(--error);
+      border-right: 3px solid var(--error);
+    }
+    .form-msg--info {
+      background: var(--petrol-soft);
+      color: var(--secondary);
+      border-right: 3px solid var(--secondary);
+    }
+
+    /* SVG Distribution Visualizer */
+    .viz-wrap {
+      min-height: 290px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .viz-svg {
+      width: 100%;
+      height: 240px;
+      display: block;
+    }
+    .viz-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      margin-left: 0.35rem;
+      vertical-align: middle;
+    }
+
+    /* Quiz Cards */
+    .quiz-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 44px;
+      padding: 0.6rem 0.9rem;
+      text-align: right;
+      background: var(--background);
+      border: 1px solid var(--border-subtle-btn);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .quiz-opt-btn:hover {
+      background: var(--surface-container);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-explanation {
+      display: none;
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .quiz-explanation.open {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Back to Top / Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .mode-switcher-wrap {
+        grid-template-columns: 1fr;
+      }
+      .keyword-map-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      .topic-block, .lab-container, .quiz-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HEADER / MASTHEAD -->
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">ملف المراجعة النهائية · SAMPLING THEORY</span>
+          <span class="dossier-meta">الفصول الثلاثة كاملة · شرح أكاديمي + عامية مصرية + مختبر القوانين</span>
+        </div>
+        <span class="dossier-meta">إعداد المادة العلمية: د. حمدي أبو جبل · د. حنان الدمراوي · د. بسمة الشيخ</span>
+      </div>
+
+      <h1 class="title">
+        <span class="title-latin">AbdoHany.Files(special edition For H🌸)</span>
+      </h1>
+      <p class="standfirst">
+        المرجع التفاعلي الشامل لمادة نظرية المعاينة: كل التعريفات والنظريات وشروط القوانين وأمثلة الكتاب المحلولة خطوة بخطوة في التبويب الأكاديمي، وشرح مبسط بالعامية المصرية لكيفية الفهم واختيار القانون الصحيح في الامتحان.
+      </p>
+
+      <!-- Overview Cards -->
+      <div class="overview-grid">
+        <div class="figure-card">
+          <div class="figure-card-header">
+            <span class="index-num">CH 01</span>
+            <span class="tag-chip">التوزيعات الاحتمالية</span>
+          </div>
+          <h3>المتغيرات العشوائية والتوزيعات</h3>
+          <p>المتغير المتقطع والمتصل، التوقع والتباين، توزيع ذو الحدين، توزيع بواسون، والتوزيع الطبيعي والطبيعي المعياري.</p>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-card-header">
+            <span class="index-num">CH 02</span>
+            <span class="tag-chip tag-chip--petrol">توزيعات المعاينة</span>
+          </div>
+          <h3>المعاينة وأخطاؤها وتوزيعاتها</h3>
+          <p>أنواع العينات، خطأ المعاينة والتحيز، توزيع المتوسط والنسبة والتباين (<bdi dir="ltr">χ²</bdi>)، والفرق بين متوسطين ونسبتين وتوزيع <bdi dir="ltr">F</bdi>.</p>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-card-header">
+            <span class="index-num">CH 03</span>
+            <span class="tag-chip tag-chip--positive">التقدير الإحصائي</span>
+          </div>
+          <h3>فترات الثقة وحجم العينة</h3>
+          <p>خصائص المقدّر الجيد، التقدير بنقطة وبفترة، الخطأ الأقصى <bdi dir="ltr">d</bdi>، فترات الثقة بـ <bdi dir="ltr">Z</bdi> و <bdi dir="ltr">t</bdi>، وحجم العينة للمتوسط والنسبة.</p>
+        </div>
+      </div>
+
+      <!-- Study Progress Persistence Bar -->
+      <div class="progress-strip" aria-label="متابعة التقدم في المذاكرة">
+        <div>
+          <strong id="progress-label">تقدم المراجعة: 0 من 4 وحدات مكتملة</strong>
+          <div class="progress-track" style="margin-top: 0.4rem;">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div class="progress-checklist">
+          <button type="button" class="check-pill" id="chk-ch1" aria-pressed="false" onclick="toggleChapterMastery('ch1')">
+            <span>✓</span> الفصل الأول
+          </button>
+          <button type="button" class="check-pill" id="chk-ch2" aria-pressed="false" onclick="toggleChapterMastery('ch2')">
+            <span>✓</span> الفصل الثاني
+          </button>
+          <button type="button" class="check-pill" id="chk-ch3" aria-pressed="false" onclick="toggleChapterMastery('ch3')">
+            <span>✓</span> الفصل الثالث
+          </button>
+          <button type="button" class="check-pill" id="chk-quiz" aria-pressed="false" onclick="toggleChapterMastery('quiz')">
+            <span>✓</span> بنك الامتحان
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- PRIMARY TWO TOP TABS (User Requested) -->
+    <nav aria-label="التبويبات الرئيسية للشرح">
+      <div class="mode-switcher-wrap" role="tablist">
+        <button type="button" role="tab" id="tab-btn-academic" class="mode-tab-btn" aria-selected="true" aria-controls="panel-academic" onclick="switchMode('academic')">
+          <span class="mode-tab-title">
+            <span>01 · الشرح الأكاديمي الكامل</span>
+            <span class="mode-tab-badge">رسمي + أمثلة الكتاب</span>
+          </span>
+          <span class="mode-tab-sub">جميع التعريفات، النظريات، شروط القوانين، الصيغ الرياضية، وأمثلة الكتاب محلولة بالخطوات</span>
+        </button>
+
+        <button type="button" role="tab" id="tab-btn-egyptian" class="mode-tab-btn" aria-selected="false" aria-controls="panel-egyptian" onclick="switchMode('egyptian')">
+          <span class="mode-tab-title">
+            <span>02 · الشرح المبسط بالعامية المصرية</span>
+            <span class="mode-tab-badge">فهم + اختيار القانون</span>
+          </span>
+          <span class="mode-tab-sub">فهم كل فكرة ببساطة، مفاتيح كلمات المسائل، إزاي تختار القانون الصح في 10 ثواني، وفخاخ الامتحان</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- QUICK CHAPTER & LAB JUMP BAR -->
+    <div class="jump-bar" aria-label="الانتقال السريع">
+      <span class="jump-label">انتقل مباشرة إلى:</span>
+      <button type="button" class="jump-link" onclick="jumpToSection('ch1')">الفصل الأول: التوزيعات</button>
+      <button type="button" class="jump-link" onclick="jumpToSection('ch2')">الفصل الثاني: توزيعات المعاينة</button>
+      <button type="button" class="jump-link" onclick="jumpToSection('ch3')">الفصل الثالث: التقدير</button>
+      <button type="button" class="jump-link" onclick="jumpToTarget('interactive-lab')">مُحدّد القوانين والحاسبة</button>
+      <button type="button" class="jump-link" onclick="jumpToTarget('clt-visualizer')">مستكشف التوزيع الطبيعي</button>
+      <button type="button" class="jump-link" onclick="jumpToTarget('exam-quiz')">اختبر نفسك للامتحان</button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: FORMAL ACADEMIC EXPLANATION                                    -->
+    <!-- ===================================================================== -->
+    <main id="panel-academic" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-academic">
+
+      <!-- CHAPTER 1 (ACADEMIC) -->
+      <section id="acad-ch1" class="chapter-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-group">
+            <span class="dossier-pill">الفصل الأول</span>
+            <span class="dossier-meta">CHAPTER ONE · RANDOMNESS &amp; PROBABILITY DISTRIBUTIONS</span>
+          </div>
+          <span class="index-num">01</span>
+        </div>
+        <h2 class="chapter-heading">المتغيرات العشوائية وبعض التوزيعات الاحتمالية</h2>
+        <p class="chapter-lead">
+          يمثل هذا الفصل الأساس الرياضي لنظرية المعاينة؛ حيث يربط بين نتائج التجارب العشوائية والقيم العددية، ويعرّف التوزيعات الاحتمالية المتقطعة والمتصلة المستخدمة في الاستدلال الإحصائي.
+        </p>
+
+        <!-- 1.1 Random Variables -->
+        <article class="topic-block">
+          <div class="topic-header">
+            <h3 class="topic-title"><span class="index-num">1.1</span> المتغير العشوائي: المفهوم والأنواع</h3>
+            <span class="tag-chip">تعريف أساسي</span>
+          </div>
+          <div class="prose-col">
+            <p>
+              <strong>المتغير العشوائي (<bdi dir="ltr">Random Variable</bdi>):</strong> هو متغير يأخذ قيماً عددية مختلفة باحتمالات محددة بناءً على نتائج تجربة عشوائية؛ أو هو دالة عددية معرّفة على فضاء العينة <bdi dir="ltr">S</bdi> لتجربة عشوائية، تخصص عدداً حقيقياً لكل عنصر من عناصر فضاء العينة.
+            </p>
+          </div>
+
+          <div class="formula-grid">
+            <div class="formula-card">
+              <div class="formula-card-label">أولاً: المتغير العشوائي المتقطع (Discrete)</div>
+              <p>تكون مجموعة قيمه قابلة للعد (محدودة أو معدودة، مثل عدد الوحدات المعيبة أو عدد الطلاب).</p>
+              <div class="formula-condition">شروط دالة الكتلة الاحتمالية: <bdi dir="ltr">p(x) ≥ 0</bdi> و <bdi dir="ltr">∑ p(x) = 1</bdi></div>
+              <div>
+                $$E(X) = \mu = \sum x \, p(x)$$
+                $$V(X) = \sigma^2 = E(X^2) - [E(X)]^2 = \sum x^2 p(x) - \mu^2$$
+                $$\sigma = \sqrt{V(X)}$$
+              </div>
+            </div>
+
+            <div class="formula-card">
+              <div class="formula-card-label">ثانياً: المتغير العشوائي المتصل (Continuous)</div>
+              <p>تكون مجموعة قيمه غير قابلة للعد، إذ يأخذ قيماً صحيحة وكسرية ضمن فترة متصلة (مثل طول الطالب أو وزنه).</p>
+              <div class="formula-condition">شروط دالة الكثافة الاحتمالية: <bdi dir="ltr">f(x) ≥ 0</bdi> و <bdi dir="ltr">∫ f(x) dx = 1</bdi></div>
+              <div>
+                $$P(a \le X \le b) = \int_a^b f(x)\,dx$$
+                $$E(X) = \int_{-\infty}^{\infty} x \, f(x)\,dx$$
+                $$V(X) = E(X^2) - [E(X)]^2$$
+              </div>
+            </div>
+          </div>
+
+          <div class="example-card">
+            <div class="example-header">
+              <h4 class="example-title">مثال توضيحي من الكتاب: حساب التوقع والتباين لمتغير عشوائي متقطع</h4>
+              <span class="tag-chip tag-chip--petrol">تطبيق مباشر</span>
+            </div>
+            <p>
+              إذا كان للمتغير العشوائي المتقطع <bdi dir="ltr">X</bdi> القيم <bdi dir="ltr">{0, 1, 2, 3}</bdi> وكانت دالة الاحتمال تعطى بحيث <bdi dir="ltr">E(X) = 1</bdi> و <bdi dir="ltr">E(X²) = 2.5</bdi>، فأوجد التباين والانحراف المعياري للمتغير <bdi dir="ltr">X</bdi>.
+            </p>
+            <div class="solution-steps">
+              <strong>خطوات الحل:</strong>
+              <div>$$V(X) = \sigma^2 = E(X^2) - [E(X)]^2 = 2.5 - (1)^2 = 1.5$$</div>
+              <div>$$\sigma = \sqrt{V(X)} = \sqrt{1.5} \approx 1.22$$</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 1.2 Binomial & Poisson -->
+        <article class="topic-block">
+          <div class="topic-header">
+            <h3 class="topic-title"><span class="index-num">1.2</span> التوزيعات المتقطعة: توزيع ذو الحدين وتوزيع بواسون</h3>
+            <span class="tag-chip">توزيعات متقطعة</span>
+          </div>
+
+          <div class="formula-grid">
+            <div class="formula-card">
+              <div class="formula-card-label">توزيع ذو الحدين (Binomial Distribution)</div>
+              <div class="formula-condition">
+                الشروط: تكرار التجربة <bdi dir="ltr">n</bdi> مرة مستقلة؛ كل محاولة لها ناتجان فقط (نجاح باحتمال <bdi dir="ltr">p</bdi>، وفشل باحتمال <bdi dir="ltr">q = 1 - p</bdi>)؛ ثبات <bdi dir="ltr">p</bdi> في كل محاولة.
+              </div>
+              <div>
+                $$P(X = x) = \binom{n}{x} p^x q^{n-x}, \quad x = 0, 1, 2, \dots, n$$
+                $$\mu = E(X) = n p, \qquad \sigma^2 = V(X) = n p q, \qquad \sigma = \sqrt{n p q}$$
+              </div>
+            </div>
+
+            <div class="formula-card">
+              <div class="formula-card-label">توزيع بواسون (Poisson Distribution)</div>
+              <div class="formula-condition">
+                الشروط: نمذجة عدد مرات وقوع حدث نادر خلال فترة زمنية أو مكانية محددة بمعدل متوسط <bdi dir="ltr">λ</bdi> (أو تقريب ذو الحدين عندما <bdi dir="ltr">n</bdi> كبيرة و<bdi dir="ltr">p</bdi> صغيرة جداً بحيث <bdi dir="ltr">λ = np</bdi>).
+              </div>
+              <div>
+                $$P(X = x) = \frac{e^{-\lambda} \lambda^x}{x!}, \quad x = 0, 1, 2, \dots$$
+                $$\mu = E(X) = \lambda, \qquad \sigma^2 = V(X) = \lambda, \qquad \sigma = \sqrt{\lambda}$$
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 1.3 Normal & Standard Normal -->
+        <article class="topic-block">
+          <div class="topic-header">
+            <h3 class="topic-title"><span class="index-num">1.3</span> التوزيع الطبيعي والتوزيع الطبيعي المعياري</h3>
+            <span class="tag-chip tag-chip--petrol">توزيع متصل</span>
+          </div>
+          <div class="prose-col">
+            <p>
+              يُعد <strong>التوزيع الطبيعي (<bdi dir="ltr">Normal Distribution</bdi>)</strong> أهم التوزيعات الاحتمالية المتصلة في نظرية المعاينة. يتميز بمنحنى جرسي متماثل تماماً حول المتوسط <bdi dir="ltr">μ</bdi>، وتساوي المساحة الكلية تحته الواحد الصحيح، ويتحدد بالكامل بمعلمتين هما المتوسط <bdi dir="ltr">μ</bdi> والتباين <bdi dir="ltr">σ²</bdi>.
+            </p>
+          </div>
+          <div class="formula-grid">
+            <div class="formula-card">
+              <div class="formula-card-label">دالة الكثافة للتوزيع الطبيعي <bdi dir="ltr">X ~ N(μ, σ²)</bdi></div>
+              <div>
+                $$f(x) = \frac{1}{\sigma \sqrt{2\pi}} \, e^{-\frac{1}{2}\left(\frac{x - \mu}{\sigma}\right)^2}, \quad -\infty < x < \infty$$
+              </div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-card-label">التحويل الطبيعي المعياري <bdi dir="ltr">Z ~ N(0, 1)</bdi></div>
+              <div class="formula-condition">الوسط الحسابي = <bdi dir="ltr">0</bdi>، والانحراف المعياري = <bdi dir="ltr">1</bdi></div>
+              <div>
+                $$Z = \frac{X - \mu}{\sigma}$$
+                $$P(Z \ge z) = 1 - P(Z \le z), \qquad P(-z \le Z \le z) = 2P(Z \le z) - 1$$
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>مستوى الثقة <bdi dir="ltr">(1 - α)</bdi></th>
+                  <th>مستوى المعنوية <bdi dir="ltr">α</bdi></th>
+                  <th>القيمة الحرجة للطرفين <bdi dir="ltr">Z<sub>α/2</sub></bdi></th>
+                  <th>القيمة الحرجة لطرف واحد <bdi dir="ltr">Z<sub>α</sub></bdi></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><bdi dir="ltr">90% (0.90)</bdi></td>
+                  <td><bdi dir="ltr">0.10</bdi></td>
+                  <td><bdi dir="ltr">1.645</bdi></td>
+                  <td><bdi dir="ltr">1.28</bdi></td>
+                </tr>
+                <tr>
+                  <td><bdi dir="ltr">95% (0.95)</bdi></td>
+                  <td><bdi dir="ltr">0.05</bdi></td>
+                  <td><bdi dir="ltr">1.96</bdi></td>
+                  <td><bdi dir="ltr">1.645</bdi></td>
+                </tr>
+                <tr>
+                  <td><bdi dir="ltr">99% (0.99)</bdi></td>
+                  <td><bdi dir="ltr">0.01</bdi></td>
+                  <td><bdi dir="ltr">2.576 ≈ 2.58</bdi></td>
+                  <td><bdi dir="ltr">2.33</bdi></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- CHAPTER 2 (ACADEMIC) -->
+      <section id="acad-ch2" class="chapter-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-group">
+            <span class="dossier-pill">الفصل الثاني</span>
+            <span class="dossier-meta">CHAPTER TWO · SAMPLING DISTRIBUTIONS</span>
+          </div>
+          <span class="index-num">02</span>
+        </div>
+        <h2 class="chapter-heading">توزيعات المعاينة: الأسس والأنواع والأخطاء والقوانين</h2>
+        <p class="chapter-lead">
+          يعرض هذا الفصل كيفية سحب عينات ممثلة للمجتمع الإحصائي، وأسباب تفضيل المعاينة على الحصر الشامل، وأخطاء المعاينة، وتوزيعات المعاينة لمختلف الإحصاءات.
+        </p>
+
+        <!-- 2.1 Population, Sample, Reasons, Errors -->
+        <article class="topic-block">
+          <div class="topic-header">
+            <h3 class="topic-title"><span class="index-num">2.1</span> المجتمع الإحصائي، العينة، المعالم والإحصاءات، وأسباب المعاينة</h3>
+            <span class="tag-chip">مفاهيم أساسية</span>
+          </div>
+          <div class="prose-col">
+            <p>
+              <strong>المجتمع الإحصائي (<bdi dir="ltr">Statistical Population</bdi>):</strong> هو المجموعة الكاملة من العناصر أو الأفراد محل الدراسة، وينقسم إلى نوعين:
+            </p>
+            <ul>
+              <li><strong>(أ) المجتمع المتجانس (<bdi dir="ltr">Homogeneous Population</bdi>):</strong> تتشابه عناصره في الصفة محل الدراسة ولا يوجد تباين كبير بين مفرداته.</li>
+              <li><strong>(ب) المجتمع غير المتجانس (<bdi dir="ltr">Heterogeneous Population</bdi>):</strong> تختلف عناصره وتتفاوت في الصفة محل الدراسة، مما يستدعي تقسيمه إلى طبقات متجانسة عند المعاينة.</li>
+            </ul>
+            <p>
+              <strong>أسباب اللجوء إلى المعاينة بدلاً من الحصر الشامل:</strong> (1) انخفاض التكلفة مقارنة بالحصر الشامل، (2) قيود الوقت والحاجة لنتائج سريعة، (3) تعذر إجراء الحصر الشامل للمجتمعات الكبيرة جداً أو عند تلف المفردات بالفحص.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>المقياس</th>
+                  <th>معلمة المجتمع (<bdi dir="ltr">Parameter</bdi>) — ثابتة ومجهولة غالباً</th>
+                  <th>إحصاءة العينة (<bdi dir="ltr">Statistic</bdi>) — متغير عشوائي محسوب من العينة</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>الوسط الحسابي</td>
+                  <td><bdi dir="ltr">μ</bdi> (متوسط المجتمع)</td>
+                  <td><bdi dir="ltr">x̄</bdi> (متوسط العينة)</td>
+                </tr>
+                <tr>
+                  <td>الانحراف المعياري والتباين</td>
+                  <td><bdi dir="ltr">σ , σ²</bdi></td>
+                  <td><bdi dir="ltr">s , s²</bdi> (أو <bdi dir="ltr">S , S²</bdi>)</td>
+                </tr>
+                <tr>
+                  <td>النسبة</td>
+                  <td><bdi dir="ltr">p</bdi> (أو <bdi dir="ltr">P</bdi>)</td>
+                  <td><bdi dir="ltr">r</bdi> (أو <bdi dir="ltr">p̂</bdi>)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- 2.2 Sampling Types & Errors -->
+        <article class="topic-block">
+          <div class="topic-header">
+            <h3 class="topic-title"><span class="index-num">2.2</span> أنواع المعاينة العشوائية وأخطاء المعاينة</h3>
+            <span class="tag-chip tag-chip--petrol">تصميم العينة + مثال 6</span>
+          </div>
+          <div class="formula-grid">
+            <div class="formula-card">
+              <div class="formula-card-label">طرق المعاينة العشوائية (4 أنواع)</div>
+              <ol style="margin:0; padding-right:1.2rem;">
+                <li><strong>المعاينة العشوائية البسيطة:</strong> لكل مفردة نفس فرصة الاختيار.</li>
+                <li><strong>المعاينة المنتظمة:</strong> اختيار المفردات على فترات منتظمة <bdi dir="ltr">k = N/n</bdi> بعد بداية عشوائية.</li>
+                <li><strong>المعاينة الطبقية العشوائية:</strong> تُستخدم عندما يكون المجتمع <strong>غير متجانس</strong>؛ يُقسّم إلى <bdi dir="ltr">L</bdi> طبقات متجانسة داخلياً، وتُسحب عينة عشوائية بسيطة من كل طبقة يتناسب حجمها مع حجم الطبقة: $$n_h = n \cdot \frac{N_h}{N}$$</li>
+                <li><strong>المعاينة العنقودية:</strong> تقسيم المجتمع إلى عناقيد، واختيار عينة عشوائية من العناقيد ودراسة مفرداتها.</li>
+              </ol>
+            </div>
+
+            <div class="formula-card">
+              <div class="formula-card-label">أخطاء المعاينة الكلية (Total Sampling Errors)</div>
+              <p><strong>1. خطأ المعاينة العشوائي (<bdi dir="ltr">Random Sampling Error</bdi>):</strong> ينتج عن التباين الطبيعي بين قيم وحدات العينة، ويعتمد متوسط مقداره على: حجم العينة <bdi dir="ltr">n</bdi>، درجة التباين بين عناصر المجتمع، وطريقة المعاينة.</p>
+              <div class="formula-condition">لتقليله: زيادة حجم العينة <bdi dir="ltr">n</bdi>، واستخدام أسلوب معاينة مناسب (مثل الطبقية أو المنتظمة). ويُقاس بالخطأ المعياري <bdi dir="ltr">SE</bdi>.</div>
+              <p style="margin-top:0.5rem;"><strong>2. خطأ التحيز (<bdi dir="ltr">Bias Error</bdi>):</strong> يحدث عندما لا تُختار بعض الوحدات بالصدفة العشوائية (اختيار متحيز أو إطار ناقص)، ولا يزول بمجرد زيادة حجم العينة.</p>
+            </div>
+          </div>
+
+          <div class="example-card">
+            <div class="example-header">
+              <h4 class="example-title">مثال الكتاب (Example 6): سحب عينة طبقية عادلة التمثيل</h4>
+              <span class="tag-chip">معاينة طبقية</span>
+            </div>
+            <p>
+              لدينا مجتمع مكون من <bdi dir="ltr">5,000</bdi> فرد مقسم إلى خمس طبقات: الطبقة <bdi dir="ltr">A (2,000)</bdi>، الطبقة <bdi dir="ltr">B (1,500)</bdi>، الطبقة <bdi dir="ltr">C (800)</bdi>، الطبقة <bdi dir="ltr">D (500)</bdi>، والطبقة <bdi dir="ltr">G (200)</bdi>. اشرح كيفية سحب عينة طبقية عشوائية حجمها <bdi dir="ltr">50</bdi> فرداً من هذا المجتمع.
+            </p>
+            <div class="solution-steps">
+              <strong>خطوات الحل (التخصيص المتناسب):</strong>
+              <div>$$n_h = n \cdot \frac{N_h}{N} = 50 \cdot \frac{N_h}{5000}$$</div>
+              <div>$$n_A = 50 \times \frac{2000}{5000} = 20, \quad n_B = 50 \times \frac{1500}{5000} = 15, \quad n_C = 50 \times \frac{800}{5000} = 8$$</div>
+              <div>$$n_D = 50 \times \frac{500}{5000} = 5, \quad n_G = 50 \times \frac{200}{5000} = 2$$</div>
+              <p style="margin:0;">التحقق: <bdi dir="ltr">20 + 15 + 8 + 5 + 2 = 50</bdi> فرداً، ثم يُسحب العدد المحدد من كل طبقة بالمعاينة العشوائية البسيطة.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2.3 Sampling Distribution of Mean + CLT -->
+        <article class="topic-block">
+          <div class="topic-header">
+            <h3 class="topic-title"><span class="index-num">2.3</span> توزيع المعاينة للوسط الحسابي <bdi dir="ltr">X̄</bdi> ونظرية النهاية المركزية</h3>
+            <span class="tag-chip tag-chip--petrol">الأكثر أهمية في الامتحان</span>
+          </div>
+          <div class="prose-col">
+            <p>
+              <strong>توزيع المعاينة لإحصاءة:</strong> هو التوزيع الاحتمالي لقيم تلك الإحصاءة المحسوبة من جميع العينات العشوائية الممكنة ذات الحجم نفسه <bdi dir="ltr">n</bdi> المسحوبة من المجتمع.
+            </p>
+            <p>
+              <strong>النظرية الثانية — نظرية النهاية المركزية (<bdi dir="ltr">Central Limit Theorem - CLT</bdi>):</strong> لأي عينة كبيرة الحجم (<bdi dir="ltr">n ≥ 30</bdi>)، يقترب توزيع المعاينة للوسط الحسابي (أو لأي إحصاءة) من التوزيع الطبيعي، وذلك بغض النظر عن شكل توزيع المجتمع الأصلي.
+            </p>
+          </div>
+
+          <div class="formula-grid">
+            <div class="formula-card">
+              <div class="formula-card-label">متوسط توزيع المعاينة والخطأ المعياري</div>
+              <div class="formula-condition">إذا كان المجتمع لانهائياً، أو السحب بإرجاع، أو <bdi dir="ltr">n ≤ 0.05 N</bdi></div>
+              <div>
+                $$E(\bar{X}) = \mu_{\bar{X}} = \mu, \qquad \sigma_{\bar{X}} = \frac{\sigma}{\sqrt{n}}$$
+              </div>
+              <div class="formula-condition">إذا كان المجتمع محدوداً (<bdi dir="ltr">N</bdi>) والسحب بدون إرجاع وكان <bdi dir="ltr">n > 0.05 N</bdi></div>
+              <div>
+                $$\sigma_{\bar{X}} = \frac{\sigma}{\sqrt{n}} \sqrt{\frac{N - n}{N - 1}}$$
+              </div>
+            </div>
+
+            <div class="formula-card">
+              <div class="formula-card-label">الحالات الخاصة الثلاث لاختبار وحساب احتمال <bdi dir="ltr">X̄</bdi></div>
+              <div class="formula-condition"><strong>الحالة 1:</strong> المجتمع طبيعي و <bdi dir="ltr">σ</bdi> معلومة (لأي <bdi dir="ltr">n</bdi>)</div>
+              <div>$$Z = \frac{\bar{X} - \mu}{\sigma / \sqrt{n}} \sim N(0, 1)$$</div>
+              <div class="formula-condition"><strong>الحالة 2:</strong> المجتمع طبيعي أو غير طبيعي، <bdi dir="ltr">σ</bdi> مجهولة، و <bdi dir="ltr">n ≥ 30</bdi></div>
+              <div>$$Z = \frac{\bar{X} - \mu}{S / \sqrt{n}} \sim N(0, 1)$$</div>
+              <div class="formula-condition"><strong>الحالة 3:</strong> المجتمع طبيعي، <bdi dir="ltr">σ</bdi> مجهولة، و <bdi dir="ltr">n &lt; 30</bdi></div>
+              <div>$$T = \frac{\bar{X} - \mu}{S / \sqrt{n}} \sim t_{(n - 1)}$$</div>
+            </div>
+          </div>
+
+          <div class="example-card">
+            <div class="example-header">
+              <h4 class="example-title">مثال الكتاب (Example 10): بناء توزيع المعاينة للوسط الحسابي من مجتمع صغير</h4>
+              <span class="tag-chip">المجتمع {1, 3, 5, 7}</span>
+            </div>
+            <p>
+              يتكون مجتمع من العناصر <bdi dir="ltr">{1, 3, 5, 7}</bdi>. (1) أوجد توزيع المعاينة للوسط لعيّنات حجمها <bdi dir="ltr">n = 2</bdi>، (2) أوجد متوسط توزيع المعاينة، (3) أوجد الانحراف المعياري لتوزيع المعاينة.
+            </p>
+            <div class="solution-steps">
+              <p style="margin:0;"><strong>حساب معالم المجتمع أولاً:</strong></p>
+              <div>$$\mu = \frac{1 + 3 + 5 + 7}{4} = 4, \qquad \sigma^2 = \frac{1^2 + 3^2 + 5^2 + 7^2}{4} - 4^2 = \frac{84}{4} - 16 = 5$$</div>
+              <p style="margin:0;"><strong>جميع العينات الممكنة بإرجاع (<bdi dir="ltr">4² = 16</bdi> عينة) وأوساطها الحسابية:</strong></p>
+              <p style="margin:0; direction:ltr; text-align:right; font-family:var(--font-mono); font-size:0.86rem;">
+                (1,1)→1, (1,3)→2, (1,5)→3, (1,7)→4, (3,1)→2, (3,3)→3, (3,5)→4, (3,7)→5, (5,1)→3, (5,3)→4, (5,5)→5, (5,7)→6, (7,1)→4, (7,3)→5, (7,5)→6, (7,7)→7
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th><bdi dir="ltr">X̄</bdi></th>
+                      <th><bdi dir="ltr">1</bdi></th>
+                      <th><bdi dir="ltr">2</bdi></th>
+                      <th><bdi dir="ltr">3</bdi></th>
+                      <th><bdi dir="ltr">4</bdi></th>
+                      <th><bdi dir="ltr">5</bdi></th>
+                      <th><bdi dir="ltr">6</bdi></th>
+                      <th><bdi dir="ltr">7</bdi></th>
+                      <th>المجموع</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><bdi dir="ltr">p(X̄)</bdi></td>
+                      <td><bdi dir="ltr">1/16</bdi></td>
+                      <td><bdi dir="ltr">2/16</bdi></td>
+                      <td><bdi dir="ltr">3/16</bdi></td>
+                      <td><bdi dir="ltr">4/16</bdi></td>
+                      <td><bdi dir="ltr">3/16</bdi></td>
+                      <td><bdi dir="ltr">2/16</bdi></td>
+                      <td><bdi dir="ltr">1/16</bdi></td>
+                      <td><bdi dir="ltr">1</bdi></td>
+                    </tr>
+                    <tr>
+                      <td><bdi dir="ltr">X̄ · p(X̄)</bdi></td>
+                      <td><bdi dir="ltr">1/16</bdi></td>
+                      <td><bdi dir="ltr">4/16</bdi></td>
+                      <td><bdi dir="ltr">9/16</bdi></td>
+                      <td><bdi dir="ltr">16/16</bdi></td>
+                      <td><bdi dir="ltr">15/16</bdi></td>
+                      <td><bdi dir="ltr">12/16</bdi></td>
+                      <td><bdi dir="ltr">7/16</bdi></td>
+                      <td><bdi dir="ltr">64/16 = 4</bdi></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div>$$\mu_{\bar{X}} = \sum \bar{X}\, p(\bar{X}) = 4 = \mu, \qquad \sigma_{\bar{X}} = \frac{\sigma}{\sqrt{n}} = \sqrt{\frac{5}{2}} = \sqrt{2.5} \approx 1.581$$</div>
+              <p style="margin:0; font-size:0.88rem; color:var(--on-surface-variant);">
+                ملحوظة: إذا كان السحب <strong>بدون إرجاع</strong> فتضرب النتيجة في معامل التصحيح <bdi dir="ltr">√((N-n)/(N-1))</bdi> كما في صيغة الكتاب العامة للانحراف المعياري للعينات بدون إرجاع.
+              </p>
+            </div>
+          </div>
+
+          <div class="example-card">
+            <div class="example-header">
+              <h4 class="example-title">مثال الكتاب (Example 16): حسابات الادخار في البنك (استخدام معامل التصحيح)</h4>
+              <span class="tag-chip tag-chip--positive">n &gt; 0.05 N</span>
+            </div>
+            <p>
+              يمتلك بنك محلي <bdi dir="ltr">1,450</bdi> حساب توفير بمتوسط رصيد <bdi dir="ltr">£3,000</bdi> وانحراف معياري <bdi dir="ltr">£1,200</bdi>. إذا سُحبت عينة عشوائية من <bdi dir="ltr">100</bdi> حساب، أوجد احتمال أن يكون متوسط رصيد العينة أقل من <bdi dir="ltr">£2,800</bdi>.
+            </p>
+            <div class="solution-steps">
+              <div><span class="tag-chip">فحص الشرط:</span> <bdi dir="ltr">n / N = 100 / 1450 ≈ 0.069 &gt; 0.05</bdi> ⟵ نستخدم معامل التصحيح!</div>
+              <div>$$\sigma_{\bar{X}} = \frac{\sigma}{\sqrt{n}} \sqrt{\frac{N - n}{N - 1}} = \frac{1200}{\sqrt{100}} \sqrt{\frac{1450 - 100}{1450 - 1}} = 120 \times \sqrt{\frac{1350}{1449}} \approx 115.83$$</div>
+              <div>$$P(\bar{X} < 2800) = P\left(Z < \frac{2800 - 3000}{115.83}\right) = P(Z < -1.73) = 1 - P(Z \le 1.73) = 1 - 0.9582 = 0.0418$$</div>
+            </div>
+          </div>
+
+          <div class="example-card">
+            <div class="example-header">
+              <h4 class="example-title">أمثلة تطبيقية سريعة من الكتاب (توزيع المتوسط بدون معامل تصحيح)</h4>
+              <span class="tag-chip">n ≥ 30</span>
+            </div>
+            <div class="solution-steps">
+              <p style="margin:0;"><strong>1) مثال <bdi dir="ltr">P(x̄ ≥ 4.2)</bdi>:</strong> إذا كان <bdi dir="ltr">μ = 4</bdi>، <bdi dir="ltr">σ = 2</bdi>، <bdi dir="ltr">n = 64</bdi>:</p>
+              <div>$$P(\bar{x} \ge 4.2) = P\left(Z \ge \frac{4.2 - 4}{2 / \sqrt{64}}\right) = P(Z \ge 0.8) = 1 - 0.7881 = 0.2119$$</div>
+              <p style="margin:0;"><strong>2) مثال <bdi dir="ltr">P(x̄ ≤ 0.625)</bdi>:</strong> إذا كان <bdi dir="ltr">μ = 0.6</bdi>، <bdi dir="ltr">σ = 0.2</bdi>، <bdi dir="ltr">n = 100</bdi>:</p>
+              <div>$$P(\bar{x} \le 0.625) = P\left(Z \le \frac{0.625 - 0.6}{0.2 / \sqrt{100}}\right) = P(Z \le 1.25) = 0.8944$$</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2.4 Sampling Distribution of Proportion -->
+        <article class="topic-block">
+          <div class="topic-header">
+            <h3 class="topic-title"><span class="index-num">2.4</span> توزيع المعاينة لنسبة العينة <bdi dir="ltr">p̂</bdi></h3>
+            <span class="tag-chip">نسبة واحدة</span>
+          </div>
+          <div class="formula-grid">
+            <div class="formula-card">
+              <div class="formula-card-label">التوزيع الطبيعي التقريبي لنسبة العينة</div>
+              <div class="formula-condition">الشرط: حجم العينة كبير (<bdi dir="ltr">n ≥ 30</bdi>)</div>
+              <div>
+                $$E(\hat{p}) = p, \qquad \sigma_{\hat{p}} = \sqrt{\frac{p(1-p)}{n}}$$
+                $$Z = \frac{\hat{p} - p}{\sqrt{\frac{p(1-p)}{n}}} \sim N(0, 1)$$
+              </div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-card-label">مثال الكتاب (Example 18): البيض الفاسد</div>
+              <p style="margin:0;">نسبة البيض الفاسد في مركز إنتاج دواجن <bdi dir="ltr">p = 0.03</bdi>. إذا أُنتجت/سُحبت عينة <bdi dir="ltr">n = 400</bdi> بيضة، فما احتمال أن تجد <bdi dir="ltr">20</bdi> بيضة فاسدة على الأقل؟</p>
+              <div>
+                $$\hat{p} = \frac{20}{400} = 0.05, \qquad \sigma_{\hat{p}} = \sqrt{\frac{0.03 \times 0.97}{400}} \approx 0.00853$$
+                $$P(\hat{p} \ge 0.05) = P\left(Z \ge \frac{0.05 - 0.03}{0.00853}\right) = P(Z \ge 2.34) = 1 - 0.9904 = 0.0096$$
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2.5 Sampling Distribution of Variance (Chi-square) -->
+        <article class="topic-block">
+          <div class="topic-header">
+            <h3 class="topic-title"><span class="index-num">2.5</span> توزيع المعاينة لتباين العينة <bdi dir="ltr">S²</bdi> (توزيع كاي تربيع <bdi dir="ltr">χ²</bdi>)</h3>
+            <span class="tag-chip tag-chip--petrol">تباين واحد</span>
+          </div>
+          <div class="formula-grid">
+            <div class="formula-card">
+              <div class="formula-card-label">قانون توزيع كاي تربيع للتباين</div>
+              <div class="formula-condition">الشرط: المجتمع الأصلي يتبع التوزيع الطبيعي بتباين <bdi dir="ltr">σ²</bdi></div>
+              <div>
+                $$\frac{n S^2}{\sigma^2} \sim \chi^2_{(n - 1)} \quad \text{(أو } \frac{(n-1)s^2}{\sigma^2} \sim \chi^2_{(n-1)} \text{ وفق تعريف } s^2\text{)}$$
+              </div>
+              <div class="formula-condition">توقع تباين العينة (قاعدة مثال 23 في الكتاب):<br>السحب بإرجاع: <bdi dir="ltr">E(S²) = σ²</bdi><br>السحب بدون إرجاع: <bdi dir="ltr">E(S²) = σ² · N / (N - 1)</bdi></div>
+            </div>
+
+            <div class="formula-card">
+              <div class="formula-card-label">مثال الكتاب (Example 22)</div>
+              <p style="margin:0;">مجتمع طبيعي حجمه <bdi dir="ltr">100</bdi> وتباينه <bdi dir="ltr">σ² = 80</bdi>، سُحبت عينة حجمها <bdi dir="ltr">n = 16</bdi>. أوجد <bdi dir="ltr">P(S² ≤ 10)</bdi>.</p>
+              <div>
+                $$P(S^2 \le 10) = P\left(\frac{n S^2}{\sigma^2} \le \frac{16 \times 10}{80}\right) = P(\chi^2_{15} \le 2) \approx 0.005$$
+              </div>
+            </div>
+          </div>
+
+          <div class="example-card">
+            <div class="example-header">
+              <h4 class="example-title">مثال الكتاب (Example 23): التوزيع الاحتمالي لتباين العينة <bdi dir="ltr">S²</bdi></h4>
+              <span class="tag-chip">المجتمع {2, 4, 6}</span>
+            </div>
+            <p>
+              مجتمع يتكون من 3 مفردات <bdi dir="ltr">{2, 4, 6}</bdi>، أوجد توزيع المعاينة لتباين عينة حجمها <bdi dir="ltr">2</bdi> (بدون إرجاع) واحسب <bdi dir="ltr">E(S²)</bdi> وتباين المجتمع <bdi dir="ltr">σ²</bdi>.
+            </p>
+            <div class="solution-steps">
+              <div>$$\mu = \frac{2+4+6}{3} = 4, \qquad \sigma^2 = \frac{(2-4)^2 + (4-4)^2 + (6-4)^2}{3} = \frac{8}{3}$$</div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th><bdi dir="ltr">S²</bdi></th>
+                      <th><bdi dir="ltr">2</bdi></th>
+                      <th><bdi dir="ltr">8</bdi></th>
+                      <th>المجموع</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><bdi dir="ltr">p(S²)</bdi></td>
+                      <td><bdi dir="ltr">2/3</bdi></td>
+                      <td><bdi dir="ltr">1/3</bdi></td>
+                      <td><bdi dir="ltr">1</bdi></td>
+                    </tr>
+                    <tr>
+                      <td><bdi dir="ltr">S² · p(S²)</bdi></td>
+                      <td><bdi dir="ltr">4/3</bdi></td>
+                      <td><bdi dir="ltr">8/3</bdi></td>
+                      <td><bdi dir="ltr">12/3 = 4</bdi></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div>$$E(S^2) = \sum S^2 p(S^2) = 4 = \sigma^2 \left(\frac{N}{N - 1}\right) = \frac{8}{3} \cdot \frac{3}{2} = 4$$</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2.6 Two Means, Two Proportions, F-distribution -->
+        <article class="topic-block">
+          <div class="topic-header">
+            <h3 class="topic-title"><span class="index-num">2.6</span> توزيع المعاينة للفرق بين متوسطين، والفرق بين نسبتين، والنسبة بين تباينين (<bdi dir="ltr">F</bdi>)</h3>
+            <span class="tag-chip">عينتان مستقلتان</span>
+          </div>
+
+          <div class="formula-grid">
+            <div class="formula-card">
+              <div class="formula-card-label">الفرق بين متوسطين <bdi dir="ltr">X̄₁ - X̄₂</bdi> (عينات كبيرة أو تباين معلوم)</div>
+              <div class="formula-condition">الوسط: <bdi dir="ltr">E(X̄₁ - X̄₂) = μ₁ - μ₂</bdi>؛ عند <bdi dir="ltr">n₁, n₂ ≥ 30</bdi> (أو <bdi dir="ltr">σ₁, σ₂</bdi> معلومتان)</div>
+              <div>
+                $$Z = \frac{(\bar{X}_1 - \bar{X}_2) - (\mu_1 - \mu_2)}{\sqrt{\frac{S_1^2}{n_1} + \frac{S_2^2}{n_2}}} \sim N(0, 1)$$
+              </div>
+            </div>
+
+            <div class="formula-card">
+              <div class="formula-card-label">الفرق بين متوسطين (عينات صغيرة + مجتمع طبيعي + <bdi dir="ltr">σ₁ = σ₂</bdi> مجهولة)</div>
+              <div class="formula-condition">توزيع <bdi dir="ltr">t</bdi> بدرجات حرية <bdi dir="ltr">n₁ + n₂ - 2</bdi> والتباين المجمّع <bdi dir="ltr">S<sub>p</sub>²</bdi></div>
+              <div>
+                $$T = \frac{(\bar{X}_1 - \bar{X}_2) - (\mu_1 - \mu_2)}{\sqrt{S_p^2 \left(\frac{1}{n_1} + \frac{1}{n_2}\right)}} \sim t_{(n_1 + n_2 - 2)}$$
+                $$S_p^2 = \frac{(n_1 - 1)S_1^2 + (n_2 - 1)S_2^2}{n_1 + n_2 - 2}$$
+              </div>
+            </div>
+
+            <div class="formula-card">
+              <div class="formula-card-label">الفرق بين نسبتين <bdi dir="ltr">p̂₁ - p̂₂</bdi></div>
+              <div class="formula-condition">الشرط: عينتان كبيرتان (<bdi dir="ltr">n₁, n₂ ≥ 30</bdi>)</div>
+              <div>
+                $$Z = \frac{(\hat{p}_1 - \hat{p}_2) - (p_1 - p_2)}{\sqrt{\frac{p_1(1-p_1)}{n_1} + \frac{p_2(1-p_2)}{n_2}}} \sim N(0, 1)$$
+              </div>
+            </div>
+
+            <div class="formula-card">
+              <div class="formula-card-label">النسبة بين تباينين (توزيع <bdi dir="ltr">F</bdi>)</div>
+              <div class="formula-condition">الشرط: مجتمعان طبيعيان مستقلان بتباينين <bdi dir="ltr">σ₁²</bdi> و <bdi dir="ltr">σ₂²</bdi></div>
+              <div>
+                $$F = \frac{S_1^2 / \sigma_1^2}{S_2^2 / \sigma_2^2} \sim F_{(n_1 - 1, \, n_2 - 1)}$$
+              </div>
+            </div>
+          </div>
+
+          <!-- Examples 25, 26, 27 -->
+          <div class="example-card">
+            <div class="example-header">
+              <h4 class="example-title">مثال الكتاب (Example 25): الفرق بين متوسطي الشركتين <bdi dir="ltr">A</bdi> و <bdi dir="ltr">B</bdi> (عينات كبيرة)</h4>
+              <span class="tag-chip tag-chip--petrol">توزيع Z</span>
+            </div>
+            <p>
+              من شركتين مستقلتين: الشركة <bdi dir="ltr">A</bdi> (<bdi dir="ltr">μ₁ = 8, n₁ = 36, S₁ = 0.5</bdi>) والشركة <bdi dir="ltr">B</bdi> (<bdi dir="ltr">μ₂ = 7, n₂ = 46, S₂ = 0.25</bdi>). أوجد احتمال <bdi dir="ltr">P(X̄₁ - X̄₂ &gt; 1.25)</bdi>.
+            </p>
+            <div class="solution-steps">
+              <div>$$P(\bar{X}_1 - \bar{X}_2 > 1.25) = P\left(Z > \frac{1.25 - (8 - 7)}{\sqrt{\frac{(0.5)^2}{36} + \frac{(0.25)^2}{46}}}\right) = P\left(Z > \frac{0.25}{\sqrt{0.008303}}\right)$$</div>
+              <div>$$= P(Z > 2.74) = 1 - P(Z \le 2.74) = 1 - 0.9969 = 0.0031$$</div>
+            </div>
+          </div>
+
+          <div class="example-card">
+            <div class="example-header">
+              <h4 class="example-title">مثال الكتاب (Example 26): أوزان تلاميذ مدرستين ابتدائيتين (عينات صغيرة + تباين متساوٍ)</h4>
+              <span class="tag-chip">توزيع t</span>
+            </div>
+            <p>
+              عينة من <bdi dir="ltr">10</bdi> طلاب من المدرسة الأولى (<bdi dir="ltr">S₁ = 2 kg, μ₁ = 30 kg</bdi>) وعينة من <bdi dir="ltr">8</bdi> طلاب من المدرسة الثانية (<bdi dir="ltr">S₂ = 1 kg, μ₂ = 29 kg</bdi>)، والأوزان في المدرستين تتبع التوزيع الطبيعي بنفس الانحراف المعياري المجهول. أوجد احتمال أن يزيد الفرق بين متوسطي العينتين عن <bdi dir="ltr">3 kg</bdi>.
+            </p>
+            <div class="solution-steps">
+              <div>$$S_p^2 = \frac{(10-1)(2)^2 + (8-1)(1)^2}{10 + 8 - 2} = \frac{36 + 7}{16} = 2.6875$$</div>
+              <div>$$S_p^2\left(\frac{1}{10} + \frac{1}{8}\right) = 2.6875 \times 0.225 = 0.6046875 \implies \sqrt{0.60468} \approx 0.7776$$</div>
+              <div>$$P(\bar{X}_1 - \bar{X}_2 > 3) = P\left(T > \frac{3 - (30 - 29)}{\sqrt{0.60468}}\right) = P\left(T > \frac{2}{0.7776}\right) = P(T > 2.572) \approx 0.01 \quad (df = 16)$$</div>
+            </div>
+          </div>
+
+          <div class="example-card">
+            <div class="example-header">
+              <h4 class="example-title">مثال الكتاب (Example 27): الفرق بين نسبتي المعيب في ماكينتين</h4>
+              <span class="tag-chip tag-chip--petrol">توزيع Z للنسبتين</span>
+            </div>
+            <p>
+              نسبة المعيب في إنتاج الماكينة الأولى <bdi dir="ltr">p₁ = 0.18</bdi> وسُحبت عينة <bdi dir="ltr">n₁ = 40</bdi>، ونسبة المعيب في الماكينة الثانية <bdi dir="ltr">p₂ = 0.14</bdi> وسُحبت عينة <bdi dir="ltr">n₂ = 60</bdi>. أوجد احتمال أن يزيد الفرق بين نسبتي المعيب في العينتين عن <bdi dir="ltr">0.04</bdi>.
+            </p>
+            <div class="solution-steps">
+              <div>$$P(\hat{p}_1 - \hat{p}_2 > 0.04) = P\left(Z > \frac{0.04 - (0.18 - 0.14)}{\sqrt{\frac{0.18(0.82)}{40} + \frac{0.14(0.86)}{60}}}\right) = P(Z > 0) = 1 - 0.5 = 0.5$$</div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- CHAPTER 3 (ACADEMIC) -->
+      <section id="acad-ch3" class="chapter-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-group">
+            <span class="dossier-pill">الفصل الثالث</span>
+            <span class="dossier-meta">CHAPTER THREE · ESTIMATION</span>
+          </div>
+          <span class="index-num">03</span>
+        </div>
+        <h2 class="chapter-heading">التقدير الإحصائي: الخصائص، فترات الثقة، وحجم العينة</h2>
+        <p class="chapter-lead">
+          يعالج هذا الفصل تقدير معالم المجتمع المجهولة باستخدام بيانات العينة سواء بتقدير وحيد (نقطة) أو بمدى ثقة (فترة)، وتحديد حجم العينة اللازم لتحقيق دقة معينة.
+        </p>
+
+        <!-- 3.1 Estimator Properties & Point vs Interval -->
+        <article class="topic-block">
+          <div class="topic-header">
+            <h3 class="topic-title"><span class="index-num">3.1</span> خصائص المقدّر الجيد والتقدير بنقطة مقابل التقدير بفترة</h3>
+            <span class="tag-chip">نظري هام</span>
+          </div>
+          <div class="formula-grid">
+            <div class="formula-card">
+              <div class="formula-card-label">1. عدم التحيز (Unbiasedness)</div>
+              <p style="margin:0;">يكون المقدّر <bdi dir="ltr">θ̂</bdi> غير متحيز للمعلمة <bdi dir="ltr">θ</bdi> إذا كان توقعه الرياضي يساوي قيمة المعلمة الحقيقية:</p>
+              <div>$$E(\hat{\theta}) = \theta \quad (\text{مثل: } E(\bar{X}) = \mu, \; E(\hat{p}) = p)$$</div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-card-label">2. الكفاءة (Efficiency)</div>
+              <p style="margin:0;">بين مقدّرين غير متحيزين <bdi dir="ltr">θ̂₁</bdi> و <bdi dir="ltr">θ̂₂</bdi>، يكون الأكثر كفاءة هو صاحب التباين الأصغر:</p>
+              <div>$$V(\hat{\theta}_1) < V(\hat{\theta}_2)$$</div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-card-label">3. التقارب / الاتساق (Convergence / Consistency)</div>
+              <p style="margin:0;">يتقارب المقدّر نحو قيمة المعلمة كلما اقترب حجم العينة من اللانهاية:</p>
+              <div>$$E(\bar{X}) = \mu, \qquad V(\bar{X}) = \frac{\sigma^2}{n} \xrightarrow[n \to \infty]{} 0$$</div>
+            </div>
+          </div>
+
+          <div class="aside-box">
+            <h4 class="aside-title">الفرق بين التقدير بنقطة والتقدير بفترة</h4>
+            <p style="margin:0;">
+              <strong>التقدير بنقطة (<bdi dir="ltr">Point Estimate</bdi>):</strong> قيمة مفردة تُحسب من العينة لتقدير معلمة المجتمع (مثل <bdi dir="ltr">x̄</bdi> لـ <bdi dir="ltr">μ</bdi>)، والفرق بين المعلمة والمقدّر يُسمى <strong>خطأ التقدير</strong>.<br>
+              <strong>التقدير بفترة (<bdi dir="ltr">Interval Estimate</bdi>):</strong> فترة ذات حد أدنى وحد أعلى (حدود الثقة) يُتوقع أن تحتوي المعلمة الحقيقية بدرجة ثقة محددة <bdi dir="ltr">(1 - α)</bdi>.
+            </p>
+          </div>
+        </article>
+
+        <!-- 3.2 Max Error & CI for Mean -->
+        <article class="topic-block">
+          <div class="topic-header">
+            <h3 class="topic-title"><span class="index-num">3.2</span> الحد الأقصى لخطأ التقدير <bdi dir="ltr">d</bdi> وفترات الثقة للوسط الحسابي</h3>
+            <span class="tag-chip tag-chip--petrol">فترات الثقة للمتوسط</span>
+          </div>
+          <div class="prose-col">
+            <p>
+              من نظرية النهاية المركزية، يمكننا التأكد باحتمال <bdi dir="ltr">(1 - α)</bdi> أن الفرق بين متوسط العينة ومتوسط المجتمع لا يتجاوز <bdi dir="ltr">Z<sub>α/2</sub> · σ<sub>X̄</sub></bdi>، وهو ما يُعرف بالحد الأقصى لخطأ التقدير <bdi dir="ltr">d = |μ - X̄|<sub>max</sub></bdi>.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الحالة وشروطها</th>
+                  <th>المجتمع الكبير (أو السحب بإرجاع / <bdi dir="ltr">n ≤ 0.05N</bdi>)</th>
+                  <th>المجتمع المحدود (بدون إرجاع و <bdi dir="ltr">n &gt; 0.05N</bdi>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>أولاً:</strong> تباين المجتمع <bdi dir="ltr">σ</bdi> معلوم</td>
+                  <td><bdi dir="ltr">x̄ ± Z<sub>α/2</sub> · (σ / √n)</bdi></td>
+                  <td><bdi dir="ltr">x̄ ± Z<sub>α/2</sub> · (σ / √n) · √((N-n)/(N-1))</bdi></td>
+                </tr>
+                <tr>
+                  <td><strong>ثانياً:</strong> <bdi dir="ltr">σ</bdi> مجهول وعينة كبيرة (<bdi dir="ltr">n ≥ 30</bdi>)</td>
+                  <td><bdi dir="ltr">x̄ ± Z<sub>α/2</sub> · (S / √n)</bdi></td>
+                  <td><bdi dir="ltr">x̄ ± Z<sub>α/2</sub> · (S / √n) · √((N-n)/(N-1))</bdi></td>
+                </tr>
+                <tr>
+                  <td><strong>ثالثاً:</strong> <bdi dir="ltr">σ</bdi> مجهول وعينة صغيرة (<bdi dir="ltr">n &lt; 30</bdi>) ومجتمع طبيعي</td>
+                  <td><bdi dir="ltr">x̄ ± t<sub>α/2, (n-1)</sub> · (S / √n)</bdi></td>
+                  <td><bdi dir="ltr">x̄ ± t<sub>α/2, (n-1)</sub> · (S / √n) · √((N-n)/(N-1))</bdi></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="formula-grid">
+            <div class="example-card">
+              <div class="example-header">
+                <h4 class="example-title">مثال الكتاب (Example 1 — الفصل الثالث): الحد الأقصى للخطأ</h4>
+                <span class="tag-chip">d</span>
+              </div>
+              <p>متوسط الإنتاج اليومي لمصنع خلال <bdi dir="ltr">100</bdi> يوم هو <bdi dir="ltr">18.85</bdi> طن، والانحراف المعياري للمصنع <bdi dir="ltr">σ = 5</bdi> طن. أوجد باحتمال <bdi dir="ltr">0.95</bdi> الحد الأقصى لخطأ التقدير.</p>
+              <div class="solution-steps">
+                <div>$$d = Z_{\alpha/2} \frac{\sigma}{\sqrt{n}} = 1.96 \times \frac{5}{\sqrt{100}} = 1.96 \times 0.5 = 0.98 \text{ طن}$$</div>
+              </div>
+            </div>
+
+            <div class="example-card">
+              <div class="example-header">
+                <h4 class="example-title">مثال الكتاب (Example 8): فترة ثقة 95% لمجتمع محدود</h4>
+                <span class="tag-chip tag-chip--positive">n &gt; 0.05 N</span>
+              </div>
+              <p>سُحبت عينة من <bdi dir="ltr">64</bdi> فرداً بمتوسط <bdi dir="ltr">50</bdi> وانحراف معياري <bdi dir="ltr">20</bdi> من مجتمع حجمه <bdi dir="ltr">800</bdi>. أوجد فترة الثقة <bdi dir="ltr">95%</bdi> لمتوسط المجتمع.</p>
+              <div class="solution-steps">
+                <div>بما أن <bdi dir="ltr">n = 64 &gt; 0.05(800) = 40</bdi> نستخدم معامل التصحيح و<bdi dir="ltr">S</bdi> بديلاً عن <bdi dir="ltr">σ</bdi>:</div>
+                <div>$$\bar{X} \pm Z_{\alpha/2} \frac{S}{\sqrt{n}}\sqrt{\frac{N-n}{N-1}} = 50 \pm 1.96 \times \frac{20}{\sqrt{64}} \sqrt{\frac{800-64}{800-1}}$$</div>
+                <div>$$= 50 \pm 1.96 \times 2.5 \times 0.96 = 50 \pm 4.704 \implies [45.3, \; 54.7]$$</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3.3 Sample Size for Mean + Confidence Interval & Sample Size for Proportion -->
+        <article class="topic-block">
+          <div class="topic-header">
+            <h3 class="topic-title"><span class="index-num">3.3</span> تحديد حجم العينة وفترة الثقة للنسبة</h3>
+            <span class="tag-chip">حجم العينة والنسبة</span>
+          </div>
+
+          <div class="formula-grid">
+            <div class="formula-card">
+              <div class="formula-card-label">حجم العينة عند تقدير المتوسط <bdi dir="ltr">μ</bdi></div>
+              <div class="formula-condition">مجتمع كبير / غير محدود:</div>
+              <div>$$n_0 = \left(\frac{Z_{\alpha/2} \cdot \sigma}{d}\right)^2$$</div>
+              <div class="formula-condition">مجتمع محدود حجمه <bdi dir="ltr">N</bdi>:</div>
+              <div>$$n = \frac{n_0}{1 + \frac{n_0}{N}}$$</div>
+            </div>
+
+            <div class="formula-card">
+              <div class="formula-card-label">فترة الثقة للنسبة وحجم العينة للنسبة (<bdi dir="ltr">n ≥ 30</bdi>)</div>
+              <div>
+                $$\hat{p} \pm Z_{\alpha/2} \sqrt{\frac{\hat{p}\hat{q}}{n}} \quad \text{(مع } \sqrt{\frac{N-n}{N-1}} \text{ إذا } n > 0.05N\text{)}$$
+                $$n_0 = \left(\frac{Z_{\alpha/2}}{d}\right)^2 \hat{p}\hat{q}, \qquad n = \frac{n_0}{1 + \frac{n_0}{N}}$$
+              </div>
+              <div class="formula-condition">إذا كانت <bdi dir="ltr">p̂</bdi> غير معلومة مسبقاً نأخذ القيمة التحفظية <bdi dir="ltr">p̂ = q̂ = 0.5</bdi>.</div>
+            </div>
+          </div>
+
+          <div class="formula-grid">
+            <div class="example-card">
+              <div class="example-header">
+                <h4 class="example-title">مثال الكتاب (Example 3) + تمرين 4: حجم العينة للمتوسط</h4>
+                <span class="tag-chip">حجم العينة للمتوسط</span>
+              </div>
+              <div class="solution-steps">
+                <p style="margin:0;"><strong>مثال 3:</strong> تقدير متوسط درجات طلاب بخطأ <bdi dir="ltr">d = 3</bdi>، ثقة <bdi dir="ltr">0.95</bdi>، انحراف معياري <bdi dir="ltr">σ = 12</bdi>، وعدد الطلاب الكلي <bdi dir="ltr">N = 200</bdi>:</p>
+                <div>$$n_0 = \left(\frac{1.96 \times 12}{3}\right)^2 = 61.46 \approx 61, \qquad n = \frac{61}{1 + \frac{61}{200}} = \frac{61}{1.305} \approx 46.74 \approx 47$$</div>
+                <p style="margin:0;"><strong>تمرين 4 (نهاية الكتاب):</strong> متوسط الأجر الأسبوعي لآلاف العمال بخطأ <bdi dir="ltr">±$20</bdi> وثقة <bdi dir="ltr">99%</bdi> و <bdi dir="ltr">σ = $40</bdi>:</p>
+                <div>$$n = \left(\frac{2.576 \times 40}{20}\right)^2 = (5.152)^2 = 26.54 \approx 27$$</div>
+              </div>
+            </div>
+
+            <div class="example-card">
+              <div class="example-header">
+                <h4 class="example-title">مثال الكتاب (Example 13): حجم العينة للنسبة (ضغط الدم)</h4>
+                <span class="tag-chip">حجم العينة للنسبة</span>
+              </div>
+              <p>لتحديد نسبة البالغين المصابين بارتفاع ضغط الدم بثقة <bdi dir="ltr">0.95</bdi> وخطأ لا يتجاوز <bdi dir="ltr">0.05</bdi>، علماً بأن <bdi dir="ltr">p̂ = 0.2</bdi>، أوجد حجم العينة في حالتين: (أ) مجتمع كبير، (ب) مجتمع صغير <bdi dir="ltr">N = 2000</bdi>.</p>
+              <div class="solution-steps">
+                <div>$$(a) \; n_0 = \left(\frac{1.96}{0.05}\right)^2 (0.2)(0.8) = 1536.64 \times 0.16 = 245.86 \approx 246$$</div>
+                <div>$$(b) \; n = \frac{246}{1 + \frac{246}{2000}} = \frac{246}{1.123} = 219.056 \approx 219$$</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="example-card">
+            <div class="example-header">
+              <h4 class="example-title">مثال وتمرين ختامي من الكتاب (تمرين 3 من نهاية الفصول)</h4>
+              <span class="tag-chip tag-chip--petrol">مقارنة حالتي 5%</span>
+            </div>
+            <p>مجتمع حجمه <bdi dir="ltr">N = 12,000</bdi>، متوسطه <bdi dir="ltr">μ = 100</bdi> وانحرافه المعياري <bdi dir="ltr">σ = 60</bdi>. أوجد متوسط وخطأ معياري توزيع المعاينة للوسط عندما يكون حجم العينة: (أ) <bdi dir="ltr">n = 100</bdi>، (ب) <bdi dir="ltr">n = 900</bdi>.</p>
+            <div class="solution-steps">
+              <div><strong>(أ) عند <bdi dir="ltr">n = 100</bdi>:</strong> النسبة <bdi dir="ltr">100/12000 = 0.0083 &lt; 0.05</bdi> (بدون معامل تصحيح): $$\mu_{\bar{X}} = 100, \qquad \sigma_{\bar{X}} = \frac{60}{\sqrt{100}} = 6$$</div>
+              <div><strong>(ب) عند <bdi dir="ltr">n = 900</bdi>:</strong> النسبة <bdi dir="ltr">900/12000 = 0.075 &gt; 0.05</bdi> (نطبق معامل التصحيح): $$\mu_{\bar{X}} = 100, \qquad \sigma_{\bar{X}} = \frac{60}{\sqrt{900}} \sqrt{\frac{12000 - 900}{12000 - 1}} = 2 \times \sqrt{\frac{11100}{11999}} \approx 1.9236$$</div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: SIMPLIFIED EGYPTIAN ARABIC EXPLANATION                         -->
+    <!-- ===================================================================== -->
+    <section id="panel-egyptian" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-egyptian">
+
+      <!-- CHAPTER 1 (EGYPTIAN ARABIC) -->
+      <div id="egy-ch1" class="chapter-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-group">
+            <span class="dossier-pill">الفصل الأول بالعامية</span>
+            <span class="dossier-meta">افهم التوزيعات الاحتمالية من غير تعقيد</span>
+          </div>
+          <span class="index-num">01</span>
+        </div>
+        <h2 class="chapter-heading">يعني إيه متغير عشوائي؟ وإمتى نختار ذو الحدين ولا بواسون ولا الطبيعي؟</h2>
+        <p class="chapter-lead">
+          الفصل ده هو الأساس اللي بنبني عليه باقي المادة. فكرته كلها إننا بنحوّل أي تجربة عشوائية لرقم، وبعدين نشوف الرقم ده بيتوزع إزاي.
+        </p>
+
+        <div class="topic-block">
+          <div class="topic-header">
+            <h3 class="topic-title"><span class="index-num">1.1</span> الفرق بين المتغير المتقطع والمتصل في ثانية</h3>
+            <span class="tag-chip">فكرة أساسية</span>
+          </div>
+          <div class="intuition-grid">
+            <div class="aside-box aside-box--petrol">
+              <h4 class="aside-title">المتقطع (Discrete) = حاجة بتتعد</h4>
+              <p style="margin:0;">زي عدد الطلبة الناجحين، عدد البيض الفاسد، عدد العربية اللي عدّت. مينفعش تقول نص طالب أو تلات تربع بيضة! أرقام صحيحة بتعدّها. في الجدول بتاعه لازم مجموع الاحتمالات يساوي <bdi dir="ltr">1</bdi> بالظبط.</p>
+            </div>
+            <div class="aside-box aside-box--warning">
+              <h4 class="aside-title">المتصل (Continuous) = حاجة بتتقاس</h4>
+              <p style="margin:0;">زي طولك، وزنك، وقت المكالمة، رصيد البنك. ممكن ياخد أي رقم عشري أو كسر (مثلاً <bdi dir="ltr">172.45 سم</bdi>). عشان كده مبنحسبش احتمال نقطة واحدة، بنحسب مساحة تحت المنحنى على فترة.</p>
+            </div>
+          </div>
+
+          <div class="aside-box">
+            <h4 class="aside-title">إزاي تحسب التوقع <bdi dir="ltr">E(X)</bdi> والتباين <bdi dir="ltr">V(X)</bdi> من أي جدول؟</h4>
+            <p style="margin:0;">
+              <strong>التوقع (المتوسط):</strong> اضرب كل رقم <bdi dir="ltr">x</bdi> في احتماله <bdi dir="ltr">p(x)</bdi> واجمعهم. خلصنا!<br>
+              <strong>التباين:</strong> ربّع كل <bdi dir="ltr">x</bdi> الأول واضربها في <bdi dir="ltr">p(x)</bdi> واجمعهم (ده <bdi dir="ltr">E(X²)</bdi>)، وبعدين اطرح منه مربع المتوسط اللي طلع معاك فوق! وخد الجذر التربيعي عشان تجيب الانحراف المعياري <bdi dir="ltr">σ</bdi>.
+            </p>
+          </div>
+        </div>
+
+        <div class="topic-block">
+          <div class="topic-header">
+            <h3 class="topic-title"><span class="index-num">1.2</span> مفاتيح اختيار التوزيع في مسائل الفصل الأول</h3>
+            <span class="tag-chip tag-chip--positive">إزاي تعرف القانون؟</span>
+          </div>
+          <div>
+            <div class="keyword-map-row">
+              <strong>لقيت "تجربة بتتكرر <bdi dir="ltr">n</bdi> مرة" وليها نتيجتين (نجاح/فشل، سليم/معيب) ومديك <bdi dir="ltr">p</bdi></strong>
+              <div>ده علطول <strong>توزيع ذو الحدين (Binomial)</strong>. افتكر إن متوسطه <bdi dir="ltr">np</bdi> وتباينه <bdi dir="ltr">npq</bdi> (حيث <bdi dir="ltr">q = 1 - p</bdi>).</div>
+            </div>
+            <div class="keyword-map-row">
+              <strong>لقيت "حوادث نادرة" في وقت أو مكان محدد (أو متوسط معدل <bdi dir="ltr">λ</bdi> من غير <bdi dir="ltr">n</bdi> ثابتة)</strong>
+              <div>ده <strong>توزيع بواسون (Poisson)</strong>. الميزة الحلوة فيه إن متوسطه = تباينه = <bdi dir="ltr">λ</bdi> نفسه!</div>
+            </div>
+            <div class="keyword-map-row">
+              <strong>لقيت جملة "تتبع التوزيع الطبيعي" ومديك متوسط <bdi dir="ltr">μ</bdi> وانحراف معياري <bdi dir="ltr">σ</bdi></strong>
+              <div>حوّل الرقم اللي بيسأل عليه لقيمة معيارية <bdi dir="ltr">Z = (X - μ) / σ</bdi> وادخل جدول <bdi dir="ltr">Z</bdi>. لو سألك "أكبر من" (<bdi dir="ltr">≥</bdi>) اطرح رقم الجدول من <bdi dir="ltr">1</bdi>!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAPTER 2 (EGYPTIAN ARABIC) -->
+      <div id="egy-ch2" class="chapter-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-group">
+            <span class="dossier-pill">الفصل الثاني بالعامية</span>
+            <span class="dossier-meta">توزيعات المعاينة: إزاي تختار القانون الصح في 10 ثواني</span>
+          </div>
+          <span class="index-num">02</span>
+        </div>
+        <h2 class="chapter-heading">أهم فصل في الامتحان: فرق المعلمة والإحصاءة، وفخ الـ 5%، وبوصلة القوانين</h2>
+        <p class="chapter-lead">
+          بدل ما تدرس البلد كلها (المجتمع)، بتسحب مجموعة ممثلة (العينة). بس المشكلة إن كل عينة بتطلعلك متوسط مختلف شوية؛ توزيع كل المتوسطات الممكنة دي هو "توزيع المعاينة".
+        </p>
+
+        <div class="topic-block">
+          <div class="topic-header">
+            <h3 class="topic-title"><span class="index-num">2.1</span> أساسيات تيجي صح وغلط واختياري في الامتحان</h3>
+            <span class="tag-chip">نظري مضمون</span>
+          </div>
+          <div class="intuition-grid">
+            <div class="aside-box aside-box--petrol">
+              <h4 class="aside-title">المعلمة vs الإحصاءة</h4>
+              <p style="margin:0;"><strong>المعلمة (Parameter):</strong> بتاعة المجتمع الكبير كله (<bdi dir="ltr">μ, σ, p</bdi>) ودي ثابتة بس إحنا مش عارفينها.<br><strong>الإحصاءة (Statistic):</strong> بتاعة العينة (<bdi dir="ltr">x̄, S, p̂</bdi>) ودي بتتغير من عينة للتانية وبنحسبها عشان نقدر بيها المعلمة.</p>
+            </div>
+            <div class="aside-box aside-box--warning">
+              <h4 class="aside-title">خطأ المعاينة العشوائي vs خطأ التحيز</h4>
+              <p style="margin:0;"><strong>الخطأ العشوائي:</strong> غصب عننا عشان خدنا جزء مش الكل، وبيقل كل ما <strong>نكبر حجم العينة <bdi dir="ltr">n</bdi></strong> أو نستخدم معاينة طبقية.<br><strong>خطأ التحيز:</strong> غلطة من الباحث نفسه (اختار ناس معينة وساب ناس)، وده <strong>مش بيتصلح لو كبّرت <bdi dir="ltr">n</bdi></strong>!</p>
+            </div>
+          </div>
+
+          <div class="aside-box">
+            <h4 class="aside-title">الـ 4 أنواع بتوع المعاينة (افهمهم بمثال سريع)</h4>
+            <p style="margin:0;">
+              1) <strong>عشوائية بسيطة:</strong> زي القرعة، كل الناس ليهم نفس الفرصة.<br>
+              2) <strong>منتظمة:</strong> رتّبهم في طابور وخد رقم عشوائي في الأول وبعدين خد واحد كل <bdi dir="ltr">k = N/n</bdi> خطوة.<br>
+              3) <strong>طبقية:</strong> لما المجتمع يكون <strong>غير متجانس</strong> (مثلاً كلية فيها أربع فرق أو شركة فيها مهندسين وفنيين وعمال)، بنقسمه طبقات متجانسة وناخد من كل طبقة بنسبة حجمها: <bdi dir="ltr">(حجم الطبقة ÷ حجم المجتمع) × حجم العينة</bdi>.<br>
+              4) <strong>عنقودية:</strong> بنقسم المجتمع لمجموعات (عناقيد زي مدارس أو مناطق)، نختار شوية عناقيد بالقرعة وندرس كل اللي جواها.
+            </p>
+          </div>
+        </div>
+
+        <div class="topic-block">
+          <div class="topic-header">
+            <h3 class="topic-title"><span class="index-num">2.2</span> فخ الـ 5% (إمتى أضرب في معامل التصحيح؟)</h3>
+            <span class="tag-chip tag-chip--positive">نقطة امتحان خطيرة</span>
+          </div>
+          <div class="aside-box aside-box--warning">
+            <h4 class="aside-title">اسأل نفسك السؤالين دول في أي مسألة فيها حجم مجتمع <bdi dir="ltr">N</bdi>:</h4>
+            <p style="margin:0;">
+              هل المسألة ذكرت حجم المجتمع الكلي <bdi dir="ltr">N</bdi>؟<br>
+              — لو <strong>لأ</strong>، أو السحب <strong>بإرجاع</strong>: انسى معامل التصحيح خالص واستخدم <bdi dir="ltr">σ / √n</bdi>.<br>
+              — لو <strong>آه</strong> (والسحب بدون إرجاع): اقسم <bdi dir="ltr">n ÷ N</bdi> فوراً:<br>
+              • لو الناتج <strong>أقل من أو يساوي <bdi dir="ltr">0.05</bdi> (5%)</strong>: برضه متستعملش معامل التصحيح!<br>
+              • لو الناتج <strong>أكبر من <bdi dir="ltr">0.05</bdi> (5%)</strong>: <strong>لازم</strong> تضرب الخطأ المعياري في <bdi dir="ltr">√((N - n) / (N - 1))</bdi> زي مثال البنك (<bdi dir="ltr">100 / 1450 = 6.9%</bdi>) ومثال 8 (<bdi dir="ltr">64 / 800 = 8%</bdi>)!
+            </p>
+          </div>
+        </div>
+
+        <div class="topic-block">
+          <div class="topic-header">
+            <h3 class="topic-title"><span class="index-num">2.3</span> بوصلة اختيار القانون الصح: <bdi dir="ltr">Z</bdi> ولا <bdi dir="ltr">t</bdi> ولا <bdi dir="ltr">χ²</bdi> ولا <bdi dir="ltr">F</bdi>؟</h3>
+            <span class="tag-chip tag-chip--petrol">خريطة الامتحان</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>المسألة بتسأل عن إيه؟</th>
+                  <th>بص على الشرط ده في المسألة</th>
+                  <th>القانون اللي هتحل بيه</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>متوسط عينة واحدة (<bdi dir="ltr">X̄</bdi>)</strong></td>
+                  <td>تباين المجتمع <bdi dir="ltr">σ</bdi> معلوم (أي <bdi dir="ltr">n</bdi>)</td>
+                  <td><strong><bdi dir="ltr">Z</bdi></strong> باستخدام <bdi dir="ltr">σ / √n</bdi></td>
+                </tr>
+                <tr>
+                  <td><strong>متوسط عينة واحدة (<bdi dir="ltr">X̄</bdi>)</strong></td>
+                  <td><bdi dir="ltr">σ</bdi> مجهول بس العينة كبيرة (<bdi dir="ltr">n ≥ 30</bdi>) — نظرية CLT!</td>
+                  <td><strong><bdi dir="ltr">Z</bdi></strong> وحط <bdi dir="ltr">S</bdi> مكان <bdi dir="ltr">σ</bdi></td>
+                </tr>
+                <tr>
+                  <td><strong>متوسط عينة واحدة (<bdi dir="ltr">X̄</bdi>)</strong></td>
+                  <td><bdi dir="ltr">σ</bdi> مجهول والعينة صغيرة (<bdi dir="ltr">n &lt; 30</bdi>) والمجتمع طبيعي</td>
+                  <td><strong><bdi dir="ltr">t</bdi></strong> بدرجات حرية <bdi dir="ltr">n - 1</bdi></td>
+                </tr>
+                <tr>
+                  <td><strong>نسبة عينة واحدة (<bdi dir="ltr">p̂</bdi>)</strong></td>
+                  <td>عينة كبيرة (<bdi dir="ltr">n ≥ 30</bdi>) ومديك نسبة <bdi dir="ltr">p</bdi> أو عدد معين من إجمالي</td>
+                  <td><strong><bdi dir="ltr">Z</bdi></strong> بالخطأ المعياري <bdi dir="ltr">√(p(1-p)/n)</bdi></td>
+                </tr>
+                <tr>
+                  <td><strong>تباين عينة واحدة (<bdi dir="ltr">S²</bdi>)</strong></td>
+                  <td>مديك تباين المجتمع <bdi dir="ltr">σ²</bdi> وبيسأل عن احتمال <bdi dir="ltr">S²</bdi></td>
+                  <td><strong>كاي تربيع (<bdi dir="ltr">χ²</bdi>)</strong> بدرجات حرية <bdi dir="ltr">n - 1</bdi></td>
+                </tr>
+                <tr>
+                  <td><strong>الفرق بين متوسطين (<bdi dir="ltr">X̄₁ - X̄₂</bdi>)</strong></td>
+                  <td>عينات كبيرة (<bdi dir="ltr">n₁, n₂ ≥ 30</bdi>) أو <bdi dir="ltr">σ₁, σ₂</bdi> معلومين</td>
+                  <td><strong><bdi dir="ltr">Z</bdi> للفرق</strong> بجذر مجموع التباينين على أحجامهم</td>
+                </tr>
+                <tr>
+                  <td><strong>الفرق بين متوسطين (<bdi dir="ltr">X̄₁ - X̄₂</bdi>)</strong></td>
+                  <td>عينات صغيرة و<bdi dir="ltr">σ</bdi> مجهول بس "متساويين" في المجتمعين الطبيعيين</td>
+                  <td><strong><bdi dir="ltr">t</bdi> المجمّع (<bdi dir="ltr">S<sub>p</sub>²</bdi>)</strong> بدرجات حرية <bdi dir="ltr">n₁ + n₂ - 2</bdi></td>
+                </tr>
+                <tr>
+                  <td><strong>الفرق بين نسبتين (<bdi dir="ltr">p̂₁ - p̂₂</bdi>)</strong></td>
+                  <td>عينتان كبيرتان (<bdi dir="ltr">n₁, n₂ ≥ 30</bdi>)</td>
+                  <td><strong><bdi dir="ltr">Z</bdi> للفرق بين نسبتين</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>النسبة بين تباينين (<bdi dir="ltr">S₁² / S₂²</bdi>)</strong></td>
+                  <td>مجتمعان طبيعيان مستقلان</td>
+                  <td><strong>توزيع <bdi dir="ltr">F</bdi></strong> بدرجات حرية <bdi dir="ltr">(n₁ - 1, n₂ - 1)</bdi></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAPTER 3 (EGYPTIAN ARABIC) -->
+      <div id="egy-ch3" class="chapter-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-group">
+            <span class="dossier-pill">الفصل الثالث بالعامية</span>
+            <span class="dossier-meta">التقدير: فترات الثقة وحجم العينة</span>
+          </div>
+          <span class="index-num">03</span>
+        </div>
+        <h2 class="chapter-heading">إزاي تطلع فترة الثقة والخطأ الأقصى وتحسب حجم العينة المطلوب؟</h2>
+        <p class="chapter-lead">
+          في الفصل التاني كنا عارفين معالم المجتمع وبنجيب احتمالات العينة؛ هنا العكس: معانا العينة وبنقدر منها معالم المجتمع المجهولة!
+        </p>
+
+        <div class="topic-block">
+          <div class="topic-header">
+            <h3 class="topic-title"><span class="index-num">3.1</span> شروط المقدّر الكويس، وفكرة فترة الثقة والـ <bdi dir="ltr">d</bdi></h3>
+            <span class="tag-chip">فهم سريع</span>
+          </div>
+          <div class="intuition-grid">
+            <div class="aside-box aside-box--petrol">
+              <h4 class="aside-title">3 شروط للمقدّر الشاطر</h4>
+              <p style="margin:0;">
+                1) <strong>غير متحيز:</strong> متوسطه بيساوي القيمة الحقيقية بالظبط (<bdi dir="ltr">E(θ̂) = θ</bdi>).<br>
+                2) <strong>كفء:</strong> تباينه أقل من غيره (مضمون ومشتت أقل).<br>
+                3) <strong>متقارب/متسق:</strong> كل ما تزود <bdi dir="ltr">n</bdi>، تباينه يصفّر ويقرب من الحقيقة (<bdi dir="ltr">σ²/n → 0</bdi>).
+              </p>
+            </div>
+            <div class="aside-box aside-box--positive">
+              <h4 class="aside-title">معادلة فترة الثقة السحرية</h4>
+              <p style="margin:0;">
+                أي فترة ثقة في الدنيا عبارة عن:<br>
+                <strong>الرقم بتاع العينة ± الخطأ الأقصى (<bdi dir="ltr">d</bdi>)</strong><br>
+                والخطأ الأقصى <bdi dir="ltr">d</bdi> هو: <strong>(القيمة الحرجة <bdi dir="ltr">Z</bdi> أو <bdi dir="ltr">t</bdi>) × (الخطأ المعياري)</strong>.<br>
+                واحفظ أشهر 3 أرقام لـ <bdi dir="ltr">Z<sub>α/2</sub></bdi>: ثقة <bdi dir="ltr">90%</bdi> هي <bdi dir="ltr">1.645</bdi>، ثقة <bdi dir="ltr">95%</bdi> هي <bdi dir="ltr">1.96</bdi>، ثقة <bdi dir="ltr">99%</bdi> هي <bdi dir="ltr">2.576</bdi> (أو <bdi dir="ltr">2.58</bdi>).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic-block">
+          <div class="topic-header">
+            <h3 class="topic-title"><span class="index-num">3.2</span> إزاي تحل مسائل "أوجد حجم العينة المطلوب" في خطوتين</h3>
+            <span class="tag-chip tag-chip--positive">مضمونة في الامتحان</span>
+          </div>
+          <div class="aside-box aside-box--warning">
+            <h4 class="aside-title">خطوات الحل السريعة لحساب <bdi dir="ltr">n</bdi>:</h4>
+            <p style="margin:0;">
+              <strong>الخطوة 1 — شوف المسألة بتقدر "متوسط" ولا "نسبة":</strong><br>
+              • لو <strong>متوسط</strong> (مديك انحراف معياري <bdi dir="ltr">σ</bdi> وخطأ <bdi dir="ltr">d</bdi>): احسب <bdi dir="ltr">n₀ = (Z · σ / d)²</bdi>.<br>
+              • لو <strong>نسبة</strong> (مديك نسبة مبدئية <bdi dir="ltr">p̂</bdi> وخطأ <bdi dir="ltr">d</bdi>): احسب <bdi dir="ltr">n₀ = (Z / d)² · p̂ · q̂</bdi> (ولو مش مديك <bdi dir="ltr">p̂</bdi> حط <bdi dir="ltr">p̂ = 0.5</bdi> و<bdi dir="ltr">q̂ = 0.5</bdi>).<br><br>
+              <strong>الخطوة 2 — شوف فيه حجم مجتمع <bdi dir="ltr">N</bdi> في المسألة ولا لأ:</strong><br>
+              • لو المجتمع كبير أو مديكاش <bdi dir="ltr">N</bdi>: يبقى الـ <bdi dir="ltr">n₀</bdi> هي الإجابة النهائية! (وقربها لأقرب عدد صحيح أكبر).<br>
+              • لو مديك مجتمع محدود <bdi dir="ltr">N</bdi> (زي مثال 3 بـ <bdi dir="ltr">N=200</bdi> أو مثال 13 بـ <bdi dir="ltr">N=2000</bdi>): طبّق قانون التصحيح <bdi dir="ltr">n = n₀ / (1 + n₀ / N)</bdi>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SHARED INTERACTIVE EXAM LAB (AVAILABLE FROM BOTH TABS)                -->
+    <!-- ===================================================================== -->
+    <section id="interactive-lab" class="lab-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">المختبر التفاعلي للامتحان</span>
+          <span class="dossier-meta">FORMULA PICKER · LIVE CALCULATOR · CLT VISUALIZER · QUIZ</span>
+        </div>
+        <span class="index-num">LAB</span>
+      </div>
+      <h2 class="chapter-heading">مُحدّد القوانين التفاعلي وحاسبة الامتحان الفورية</h2>
+      <p class="chapter-lead">
+        اختر نوع المسألة وأدخل المعطيات؛ ستقوم الأداة باختيار القانون المناسب وفحص شرط معامل التصحيح (<bdi dir="ltr">n &gt; 0.05 N</bdi>) وشرط <bdi dir="ltr">Z</bdi> مقابل <bdi dir="ltr">t</bdi> تلقائياً، وعرض خطوات الحل كاملة.
+      </p>
+
+      <!-- 1. Formula Picker & Live Exam Calculator -->
+      <div class="lab-container">
+        <div class="preset-row" aria-label="أمثلة الكتاب الجاهزة للتجربة">
+          <span class="field-label" style="align-self:center;">جرّب أمثلة الكتاب فوراً:</span>
+          <button type="button" class="btn btn-secondary" onclick="loadLabPreset('ex16')">مثال 16: البنك (<bdi dir="ltr">n &gt; 0.05N</bdi>)</button>
+          <button type="button" class="btn btn-secondary" onclick="loadLabPreset('ex18')">مثال 18: البيض الفاسد</button>
+          <button type="button" class="btn btn-secondary" onclick="loadLabPreset('ex8')">مثال 8: فترة الثقة للمتوسط</button>
+          <button type="button" class="btn btn-secondary" onclick="loadLabPreset('ex3')">مثال 3: حجم العينة للمتوسط</button>
+          <button type="button" class="btn btn-secondary" onclick="loadLabPreset('ex13')">مثال 13: حجم العينة للنسبة</button>
+        </div>
+
+        <div class="lab-split">
+          <!-- Inputs Column -->
+          <div style="display:grid; gap:var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="calc-scenario">1. حدد المطلوب في المسألة</label>
+              <select id="calc-scenario" class="field-select" onchange="onScenarioChange()">
+                <option value="mean-prob">توزيع المعاينة للوسط الحسابي (احتمال X̄)</option>
+                <option value="prop-prob">توزيع المعاينة للنسبة (احتمال p̂)</option>
+                <option value="ci-mean" selected>فترة الثقة للمتوسط الحسابي والخطأ الأقصى d</option>
+                <option value="ci-prop">فترة الثقة للنسبة والخطأ الأقصى d</option>
+                <option value="size-mean">تحديد حجم العينة لتقدير المتوسط n</option>
+                <option value="size-prop">تحديد حجم العينة لتقدير النسبة n</option>
+              </select>
+            </div>
+
+            <div id="dynamic-inputs" class="control-grid"></div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+              <button type="button" class="btn btn-primary" onclick="runCalculator()">احسب النتيجة والخطوات</button>
+              <button type="button" class="btn btn-gold" onclick="resetLabToDefault()">إعادة لضبط مثال 8</button>
+            </div>
+            <div id="calc-error" class="form-msg form-msg--error" style="display:none;"></div>
+          </div>
+
+          <!-- Outputs Column -->
+          <div class="result-panel" id="calc-output">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--space-sm);">
+              <strong style="color:var(--secondary);">القانون المختار والنتائج</strong>
+              <span id="calc-condition-badge" class="tag-chip">جاهز</span>
+            </div>
+
+            <div id="calc-formula-box" class="katex-display"></div>
+
+            <div class="kpi-row" id="calc-kpis"></div>
+
+            <div id="calc-steps" class="solution-steps"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. CLT & Confidence Level Visualizer -->
+      <div id="clt-visualizer" class="lab-container">
+        <div class="topic-header" style="border-bottom:none; padding-bottom:0;">
+          <div>
+            <h3 class="topic-title"><span class="index-num">VIZ</span> مستكشف نظرية النهاية المركزية وتأثير حجم العينة <bdi dir="ltr">n</bdi></h3>
+            <p style="margin:0.25rem 0 0 0; color:var(--on-surface-variant); font-size:0.93rem;">
+              حرّك حجم العينة <bdi dir="ltr">n</bdi> والانحراف المعياري <bdi dir="ltr">σ</bdi> ومستوى الثقة لترى كيف يضيق توزيع المعاينة ويقل الخطأ الأقصى <bdi dir="ltr">d</bdi> كلما زاد <bdi dir="ltr">n</bdi> (خاصية التقارب).
+            </p>
+          </div>
+        </div>
+
+        <div class="control-grid">
+          <div class="field-group">
+            <label class="field-label" for="viz-n-num">حجم العينة (<bdi dir="ltr">n</bdi>): <span id="viz-n-readout" class="ltr-inline">64</span></label>
+            <input type="range" id="viz-n-range" min="4" max="400" step="1" value="64" oninput="syncVizNFromSlider(this.value)">
+            <input type="number" id="viz-n-num" class="field-input" min="4" max="400" value="64" oninput="syncVizNFromNumber(this.value)">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="viz-sigma-num">الانحراف المعياري (<bdi dir="ltr">σ</bdi>): <span id="viz-sigma-readout" class="ltr-inline">20</span></label>
+            <input type="range" id="viz-sigma-range" min="5" max="60" step="1" value="20" oninput="syncVizSigmaFromSlider(this.value)">
+            <input type="number" id="viz-sigma-num" class="field-input" min="5" max="60" value="20" oninput="syncVizSigmaFromNumber(this.value)">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="viz-conf">مستوى الثقة (<bdi dir="ltr">1 - α</bdi>)</label>
+            <select id="viz-conf" class="field-select" onchange="updateCltVisualizer()">
+              <option value="1.645">90% (Z = 1.645)</option>
+              <option value="1.96" selected>95% (Z = 1.96)</option>
+              <option value="2.576">99% (Z = 2.576)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="viz-wrap">
+          <svg id="clt-svg" class="viz-svg" viewBox="0 0 720 240" preserveAspectRatio="xMidYMid meet" role="img" aria-label="رسم بياني لمقارنة توزيع المجتمع مع توزيع المعاينة للوسط الحسابي"></svg>
+          <div class="viz-legend">
+            <span><span class="legend-dot" style="background:var(--data-context);"></span>توزيع المجتمع الأصلي <bdi dir="ltr">N(μ, σ²)</bdi></span>
+            <span><span class="legend-dot" style="background:var(--data-1);"></span>توزيع المعاينة <bdi dir="ltr">X̄ ~ N(μ, σ²/n)</bdi></span>
+            <span><span class="legend-dot" style="background:var(--data-2);"></span>نطاق الثقة المظلل <bdi dir="ltr">± d</bdi></span>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <div class="kpi-label">الخطأ المعياري <bdi dir="ltr">σ<sub>X̄</sub> = σ / √n</bdi></div>
+            <div class="kpi-value" id="viz-se">2.500</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">الحد الأقصى للخطأ <bdi dir="ltr">d = Z · σ<sub>X̄</sub></bdi></div>
+            <div class="kpi-value" id="viz-d">4.900</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">تباين المتوسط <bdi dir="ltr">V(X̄) = σ² / n</bdi></div>
+            <div class="kpi-value" id="viz-var">6.250</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">حالة العينة (<bdi dir="ltr">CLT</bdi>)</div>
+            <div class="kpi-value" id="viz-clt-status" style="font-family:var(--font-body); font-size:1rem;">كبيرة (n ≥ 30)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Interactive Exam Self-Check Bank -->
+      <div id="exam-quiz" class="chapter-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-group">
+            <span class="dossier-pill">اختبر نفسك للامتحان</span>
+            <span class="dossier-meta">أسئلة محاكية لأمثلة الكتاب وتمارين نهاية الفصول</span>
+          </div>
+          <span class="index-num" id="quiz-score-badge">النتيجة: 0 / 8</span>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+          <p class="chapter-lead" style="margin:0;">اختر الإجابة الصحيحة لكل سؤال لتظهر لك فوراً النتيجة والشرح الأكاديمي مع الفكرة بالعامية.</p>
+          <button type="button" class="btn btn-secondary" id="reset-quiz-btn" onclick="resetQuiz(this)">إعادة ضبط الاختبار</button>
+        </div>
+
+        <div id="quiz-container" class="quiz-grid"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="dossier-footer">
+      <div>
+        <strong>AbdoHany.Files(special edition For H🌸)</strong> · مرجع المراجعة النهائية لمادة نظرية المعاينة (الفصول 1 – 3)
+      </div>
+      <div>
+        المصدر العلمي: محاضرات في نظرية المعاينة — د. حمدي محمد أبو جبل، د. حنان حمدي الدمراوي، د. بسمة مصطفى الشيخ.
+      </div>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    // =========================================================================
+    // STATE & PERSISTENCE
+    // =========================================================================
+    let appState = {
+      activeTab: 'academic',
+      mastery: { ch1: false, ch2: false, ch3: false, quiz: false },
+      quizAnswers: {},
+      viz: { n: 64, sigma: 20, z: '1.96' }
+    };
+
+    function renderMathIn(el) {
+      if (!el || typeof renderMathInElement !== 'function') return;
+      renderMathInElement(el, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+    }
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore persistence errors silently
+        }
+      }
+    }
+
+    async function loadState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.activeTab) appState.activeTab = saved.activeTab;
+            if (saved.mastery) appState.mastery = Object.assign({}, appState.mastery, saved.mastery);
+            if (saved.quizAnswers) appState.quizAnswers = saved.quizAnswers;
+            if (saved.viz) appState.viz = Object.assign({}, appState.viz, saved.viz);
+          }
+        } catch (e) {
+          // Fallback to defaults
+        }
+      }
+    }
+
+    // =========================================================================
+    // TABS & NAVIGATION
+    // =========================================================================
+    function switchMode(mode) {
+      const btnAcad = document.getElementById('tab-btn-academic');
+      const btnEgy = document.getElementById('tab-btn-egyptian');
+      const panAcad = document.getElementById('panel-academic');
+      const panEgy = document.getElementById('panel-egyptian');
+      if (!btnAcad || !btnEgy || !panAcad || !panEgy) return;
+
+      const isAcad = mode === 'academic';
+      btnAcad.setAttribute('aria-selected', isAcad ? 'true' : 'false');
+      btnEgy.setAttribute('aria-selected', !isAcad ? 'true' : 'false');
+      panAcad.classList.toggle('active', isAcad);
+      panEgy.classList.toggle('active', !isAcad);
+
+      appState.activeTab = mode;
+      renderMathIn(isAcad ? panAcad : panEgy);
+      saveState();
+    }
+
+    function jumpToSection(chKey) {
+      const prefix = appState.activeTab === 'academic' ? 'acad-' : 'egy-';
+      const target = document.getElementById(prefix + chKey);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function jumpToTarget(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // =========================================================================
+    // MASTERY CHECKLIST
+    // =========================================================================
+    function updateMasteryUI() {
+      const keys = ['ch1', 'ch2', 'ch3', 'quiz'];
+      let done = 0;
+      keys.forEach(function (k) {
+        const btn = document.getElementById('chk-' + k);
+        const val = Boolean(appState.mastery[k]);
+        if (val) done += 1;
+        if (btn) btn.setAttribute('aria-pressed', val ? 'true' : 'false');
+      });
+      const label = document.getElementById('progress-label');
+      const fill = document.getElementById('progress-fill');
+      if (label) label.textContent = `تقدم المراجعة: ${done} من 4 وحدات مكتملة`;
+      if (fill) fill.style.width = `${(done / 4) * 100}%`;
+    }
+
+    function toggleChapterMastery(key) {
+      appState.mastery[key] = !appState.mastery[key];
+      updateMasteryUI();
+      saveState();
+    }
+
+    // =========================================================================
+    // INTERACTIVE FORMULA PICKER & EXAM CALCULATOR
+    // =========================================================================
+    const SCENARIO_CONFIG = {
+      'mean-prob': {
+        fields: [
+          { id: 'in-mu', label: `متوسط المجتمع (μ)`, val: 3000, step: 'any' },
+          { id: 'in-sigma', label: `الانحراف المعياري (σ أو S)`, val: 1200, step: 'any' },
+          { id: 'in-n', label: `حجم العينة (n)`, val: 100, step: 1 },
+          { id: 'in-N', label: `حجم المجتمع N (اتركه 0 لو كبير)`, val: 1450, step: 1 },
+          { id: 'in-xbar', label: `قيمة متوسط العينة المطلوبة (x̄)`, val: 2800, step: 'any' },
+          { id: 'in-dir', label: `اتجاه الاحتمال`, type: 'select', options: [
+            { v: 'lt', t: `أقل من (X̄ < x̄)` },
+            { v: 'gt', t: `أكبر من (X̄ > x̄)` }
+          ], val: 'lt' }
+        ]
+      },
+      'prop-prob': {
+        fields: [
+          { id: 'in-p', label: `نسبة المجتمع (p)`, val: 0.03, step: '0.001' },
+          { id: 'in-n', label: `حجم العينة (n ≥ 30)`, val: 400, step: 1 },
+          { id: 'in-N', label: `حجم المجتمع N (0 لو كبير)`, val: 0, step: 1 },
+          { id: 'in-phat', label: `نسبة العينة المطلوبة (p̂)`, val: 0.05, step: '0.001' },
+          { id: 'in-dir', label: `اتجاه الاحتمال`, type: 'select', options: [
+            { v: 'gt', t: `أكبر من أو يساوي (p̂ ≥ قيمة)` },
+            { v: 'lt', t: `أقل من أو يساوي (p̂ ≤ قيمة)` }
+          ], val: 'gt' }
+        ]
+      },
+      'ci-mean': {
+        fields: [
+          { id: 'in-xbar', label: `متوسط العينة (x̄)`, val: 50, step: 'any' },
+          { id: 'in-sigma', label: `الانحراف المعياري (σ أو S)`, val: 20, step: 'any' },
+          { id: 'in-known', label: `هل σ للمجتمع معلومة؟`, type: 'select', options: [
+            { v: 'yes', t: `نعم (σ معلومة)` },
+            { v: 'no', t: `لا (مجهولة، نستخدم S)` }
+          ], val: 'no' },
+          { id: 'in-n', label: `حجم العينة (n)`, val: 64, step: 1 },
+          { id: 'in-N', label: `حجم المجتمع N (0 لو كبير)`, val: 800, step: 1 },
+          { id: 'in-conf', label: `مستوى الثقة (1 - α)`, type: 'select', options: [
+            { v: '0.90', t: `90%` },
+            { v: '0.95', t: `95%` },
+            { v: '0.99', t: `99%` }
+          ], val: '0.95' }
+        ]
+      },
+      'ci-prop': {
+        fields: [
+          { id: 'in-phat', label: `نسبة العينة (p̂)`, val: 0.34, step: '0.001' },
+          { id: 'in-n', label: `حجم العينة (n ≥ 30)`, val: 85, step: 1 },
+          { id: 'in-N', label: `حجم المجتمع N (0 لو كبير)`, val: 425, step: 1 },
+          { id: 'in-conf', label: `مستوى الثقة (1 - α)`, type: 'select', options: [
+            { v: '0.90', t: `90%` },
+            { v: '0.95', t: `95%` },
+            { v: '0.99', t: `99%` }
+          ], val: '0.95' }
+        ]
+      },
+      'size-mean': {
+        fields: [
+          { id: 'in-sigma', label: `الانحراف المعياري (σ)`, val: 12, step: 'any' },
+          { id: 'in-d', label: `الخطأ المسموح به (d)`, val: 3, step: 'any' },
+          { id: 'in-N', label: `حجم المجتمع N (0 لو كبير)`, val: 200, step: 1 },
+          { id: 'in-conf', label: `مستوى الثقة (1 - α)`, type: 'select', options: [
+            { v: '0.90', t: `90%` },
+            { v: '0.95', t: `95%` },
+            { v: '0.99', t: `99%` }
+          ], val: '0.95' }
+        ]
+      },
+      'size-prop': {
+        fields: [
+          { id: 'in-phat', label: `النسبة المبدئية p̂ (أو 0.5 لو مجهولة)`, val: 0.2, step: '0.01' },
+          { id: 'in-d', label: `الخطأ المسموح به (d)`, val: 0.05, step: '0.005' },
+          { id: 'in-N', label: `حجم المجتمع N (0 لو كبير)`, val: 2000, step: 1 },
+          { id: 'in-conf', label: `مستوى الثقة (1 - α)`, type: 'select', options: [
+            { v: '0.90', t: `90%` },
+            { v: '0.95', t: `95%` },
+            { v: '0.99', t: `99%` }
+          ], val: '0.95' }
+        ]
+      }
+    };
+
+    // Standard Normal CDF approximation (Abramowitz & Stegun 7.1.26)
+    function normalCdf(z) {
+      const sign = z < 0 ? -1 : 1;
+      const x = Math.abs(z) / Math.SQRT2;
+      const t = 1 / (1 + 0.3275911 * x);
+      const a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741, a4 = -1.453152027, a5 = 1.061405429;
+      const erf = 1 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+      return 0.5 * (1 + sign * erf);
+    }
+
+    // Approximate two-sided t critical value for small samples (for educational lookup)
+    function approxTCrit(df, conf) {
+      const zMap = { '0.90': 1.64485, '0.95': 1.95996, '0.99': 2.57583 };
+      const z = zMap[conf] || 1.95996;
+      if (df >= 30) return z;
+      // Cornish-Fisher approximation for Student's t quantile
+      const z2 = z * z;
+      const g1 = (z2 * z + z) / 4;
+      const g2 = (5 * z2 * z2 * z + 16 * z2 * z + 3 * z) / 96;
+      const g3 = (3 * Math.pow(z, 7) + 19 * Math.pow(z, 5) + 17 * z2 * z - 15 * z) / 384;
+      return z + g1 / df + g2 / (df * df) + g3 / (df * df * df);
+    }
+
+    function zCritFromConf(conf) {
+      if (conf === '0.90') return 1.645;
+      if (conf === '0.99') return 2.576;
+      return 1.96;
+    }
+
+    function renderScenarioInputs(customValues) {
+      const sel = document.getElementById('calc-scenario');
+      const container = document.getElementById('dynamic-inputs');
+      if (!sel || !container) return;
+      const cfg = SCENARIO_CONFIG[sel.value];
+      if (!cfg) return;
+
+      container.innerHTML = '';
+      cfg.fields.forEach(function (f) {
+        const val = (customValues && customValues[f.id] !== undefined) ? customValues[f.id] : f.val;
+        const wrap = document.createElement('div');
+        wrap.className = 'field-group';
+
+        const lbl = document.createElement('label');
+        lbl.className = 'field-label';
+        lbl.setAttribute('for', f.id);
+        lbl.textContent = f.label;
+        wrap.appendChild(lbl);
+
+        if (f.type === 'select') {
+          const s = document.createElement('select');
+          s.id = f.id;
+          s.className = 'field-select';
+          f.options.forEach(function (opt) {
+            const o = document.createElement('option');
+            o.value = opt.v;
+            o.textContent = opt.t;
+            if (String(opt.v) === String(val)) o.selected = true;
+            s.appendChild(o);
+          });
+          wrap.appendChild(s);
+        } else {
+          const inp = document.createElement('input');
+          inp.type = 'number';
+          inp.id = f.id;
+          inp.className = 'field-input';
+          inp.value = val;
+          inp.step = f.step || 'any';
+          wrap.appendChild(inp);
+        }
+        container.appendChild(wrap);
+      });
+    }
+
+    function onScenarioChange() {
+      renderScenarioInputs();
+      runCalculator();
+    }
+
+    function loadLabPreset(preset) {
+      const sel = document.getElementById('calc-scenario');
+      if (!sel) return;
+      if (preset === 'ex16') {
+        sel.value = 'mean-prob';
+        renderScenarioInputs({ 'in-mu': 3000, 'in-sigma': 1200, 'in-n': 100, 'in-N': 1450, 'in-xbar': 2800, 'in-dir': 'lt' });
+      } else if (preset === 'ex18') {
+        sel.value = 'prop-prob';
+        renderScenarioInputs({ 'in-p': 0.03, 'in-n': 400, 'in-N': 0, 'in-phat': 0.05, 'in-dir': 'gt' });
+      } else if (preset === 'ex8') {
+        sel.value = 'ci-mean';
+        renderScenarioInputs({ 'in-xbar': 50, 'in-sigma': 20, 'in-known': 'no', 'in-n': 64, 'in-N': 800, 'in-conf': '0.95' });
+      } else if (preset === 'ex3') {
+        sel.value = 'size-mean';
+        renderScenarioInputs({ 'in-sigma': 12, 'in-d': 3, 'in-N': 200, 'in-conf': '0.95' });
+      } else if (preset === 'ex13') {
+        sel.value = 'size-prop';
+        renderScenarioInputs({ 'in-phat': 0.2, 'in-d': 0.05, 'in-N': 2000, 'in-conf': '0.95' });
+      }
+      runCalculator();
+    }
+
+    function resetLabToDefault() {
+      loadLabPreset('ex8');
+    }
+
+    function getValNum(id) {
+      const el = document.getElementById(id);
+      return el ? parseFloat(el.value) : NaN;
+    }
+
+    function getValStr(id) {
+      const el = document.getElementById(id);
+      return el ? el.value : '';
+    }
+
+    function showCalcError(msg) {
+      const errBox = document.getElementById('calc-error');
+      if (!errBox) return;
+      if (msg) {
+        errBox.textContent = msg;
+        errBox.style.display = 'block';
+      } else {
+        errBox.textContent = '';
+        errBox.style.display = 'none';
+      }
+    }
+
+    function runCalculator() {
+      const sel = document.getElementById('calc-scenario');
+      const badge = document.getElementById('calc-condition-badge');
+      const formulaBox = document.getElementById('calc-formula-box');
+      const kpiBox = document.getElementById('calc-kpis');
+      const stepsBox = document.getElementById('calc-steps');
+      if (!sel || !badge || !formulaBox || !kpiBox || !stepsBox) return;
+
+      showCalcError('');
+      const mode = sel.value;
+
+      let formulaLatex = '';
+      let badgeText = '';
+      let kpis = [];
+      let stepsHtml = '';
+
+      if (mode === 'mean-prob') {
+        const mu = getValNum('in-mu');
+        const sigma = getValNum('in-sigma');
+        const n = getValNum('in-n');
+        const N = getValNum('in-N') || 0;
+        const xbar = getValNum('in-xbar');
+        const dir = getValStr('in-dir');
+
+        if (isNaN(mu) || isNaN(sigma) || isNaN(n) || isNaN(xbar) || sigma <= 0 || n < 1) {
+          showCalcError('تأكد من إدخال أرقام صحيحة: الانحراف المعياري > 0 وحجم العينة ≥ 1.');
+          return;
+        }
+        if (N > 0 && n > N) {
+          showCalcError('حجم العينة n لا يمكن أن يكون أكبر من حجم المجتمع N.');
+          return;
+        }
+
+        const useFpc = N > 0 && (n / N) > 0.05;
+        const fpc = useFpc ? Math.sqrt((N - n) / (N - 1)) : 1;
+        const se = (sigma / Math.sqrt(n)) * fpc;
+        const z = (xbar - mu) / se;
+        const cdf = normalCdf(z);
+        const prob = dir === 'lt' ? cdf : (1 - cdf);
+
+        badgeText = useFpc ? `توزيع Z + معامل تصحيح (n/N = ${((n / N) * 100).toFixed(1)}% > 5%)` : `توزيع Z (بدون معامل تصحيح)`;
+        formulaLatex = useFpc
+          ? `$$Z = \\frac{\\bar{X} - \\mu}{\\frac{\\sigma}{\\sqrt{n}}\\sqrt{\\frac{N-n}{N-1}}}$$`
+          : `$$Z = \\frac{\\bar{X} - \\mu}{\\sigma / \\sqrt{n}}$$`;
+
+        kpis = [
+          { l: `الخطأ المعياري SE`, v: se.toFixed(4) },
+          { l: `قيمة Z المحسوبة`, v: z.toFixed(3) },
+          { l: `الاحتمال المطلوب`, v: prob.toFixed(4) }
+        ];
+
+        stepsHtml = `
+          <div><strong>1) فحص شرط الـ 5%:</strong> ${N > 0 ? `<bdi dir="ltr">n/N = ${n}/${N} = ${(n / N).toFixed(4)}</bdi> ${useFpc ? 'أكبر من 0.05 ← نستخدم معامل التصحيح.' : 'أقل من أو يساوي 0.05 ← لا نستخدم معامل التصحيح.'}` : 'المجتمع كبير/لانهائي ← لا نستخدم معامل التصحيح.'}</div>
+          <div><strong>2) الخطأ المعياري:</strong> <bdi dir="ltr">SE = ${se.toFixed(4)}</bdi></div>
+          <div><strong>3) الدرجة المعيارية:</strong> <bdi dir="ltr">Z = (${xbar} - ${mu}) / ${se.toFixed(4)} = ${z.toFixed(3)}</bdi></div>
+          <div><strong>4) النتيجة:</strong> الاحتمال = <bdi dir="ltr">${prob.toFixed(4)}</bdi></div>
+        `;
+      } else if (mode === 'prop-prob') {
+        const p = getValNum('in-p');
+        const n = getValNum('in-n');
+        const N = getValNum('in-N') || 0;
+        const phat = getValNum('in-phat');
+        const dir = getValStr('in-dir');
+
+        if (isNaN(p) || isNaN(n) || isNaN(phat) || p <= 0 || p >= 1 || phat < 0 || phat > 1 || n < 1) {
+          showCalcError('تأكد أن النسب p و p̂ بين 0 و 1، وحجم العينة n ≥ 1.');
+          return;
+        }
+        if (N > 0 && n > N) {
+          showCalcError('حجم العينة n لا يمكن أن يكون أكبر من حجم المجتمع N.');
+          return;
+        }
+
+        const useFpc = N > 0 && (n / N) > 0.05;
+        const fpc = useFpc ? Math.sqrt((N - n) / (N - 1)) : 1;
+        const se = Math.sqrt((p * (1 - p)) / n) * fpc;
+        const z = (phat - p) / se;
+        const cdf = normalCdf(z);
+        const prob = dir === 'lt' ? cdf : (1 - cdf);
+
+        badgeText = n >= 30 ? (useFpc ? `Z للنسبة + معامل تصحيح` : `Z للنسبة (n ≥ 30)`) : `تنبيه: n < 30 يفضل عينة كبيرة`;
+        formulaLatex = useFpc
+          ? `$$Z = \\frac{\\hat{p} - p}{\\sqrt{\\frac{p(1-p)}{n}}\\sqrt{\\frac{N-n}{N-1}}}$$`
+          : `$$Z = \\frac{\\hat{p} - p}{\\sqrt{\\frac{p(1-p)}{n}}}$$`;
+
+        kpis = [
+          { l: `الخطأ المعياري للنسـبة`, v: se.toFixed(5) },
+          { l: `قيمة Z`, v: z.toFixed(3) },
+          { l: `الاحتمال المطلوب`, v: prob.toFixed(4) }
+        ];
+
+        stepsHtml = `
+          <div><strong>1) حساب الخطأ المعياري:</strong> <bdi dir="ltr">σ<sub>p̂</sub> = √(${p}×${(1 - p).toFixed(3)}/${n})${useFpc ? ' × FPC' : ''} = ${se.toFixed(5)}</bdi></div>
+          <div><strong>2) حساب Z:</strong> <bdi dir="ltr">Z = (${phat} - ${p}) / ${se.toFixed(5)} = ${z.toFixed(3)}</bdi></div>
+          <div><strong>3) الاحتمال:</strong> <bdi dir="ltr">${prob.toFixed(4)}</bdi></div>
+        `;
+      } else if (mode === 'ci-mean') {
+        const xbar = getValNum('in-xbar');
+        const sigma = getValNum('in-sigma');
+        const known = getValStr('in-known') === 'yes';
+        const n = getValNum('in-n');
+        const N = getValNum('in-N') || 0;
+        const conf = getValStr('in-conf');
+
+        if (isNaN(xbar) || isNaN(sigma) || isNaN(n) || sigma <= 0 || n < 2) {
+          showCalcError('تأكد من إدخال متوسط العينة، وانحراف معياري > 0، وحجم عينة n ≥ 2.');
+          return;
+        }
+        if (N > 0 && n > N) {
+          showCalcError('حجم العينة n لا يمكن أن يكون أكبر من حجم المجتمع N.');
+          return;
+        }
+
+        const useT = !known && n < 30;
+        const crit = useT ? approxTCrit(n - 1, conf) : zCritFromConf(conf);
+        const useFpc = N > 0 && (n / N) > 0.05;
+        const fpc = useFpc ? Math.sqrt((N - n) / (N - 1)) : 1;
+        const se = (sigma / Math.sqrt(n)) * fpc;
+        const d = crit * se;
+        const low = xbar - d;
+        const high = xbar + d;
+
+        const critName = useT ? `t<sub>(${n - 1})</sub>` : `Z<sub>α/2</sub>`;
+        badgeText = (useT ? `توزيع t (σ مجهولة و n < 30)` : `توزيع Z`) + (useFpc ? ` + معامل تصحيح` : ``);
+
+        if (useT) {
+          formulaLatex = useFpc
+            ? `$$\\bar{x} \\pm t_{\\alpha/2,(n-1)} \\frac{S}{\\sqrt{n}}\\sqrt{\\frac{N-n}{N-1}}$$`
+            : `$$\\bar{x} \\pm t_{\\alpha/2,(n-1)} \\frac{S}{\\sqrt{n}}$$`;
+        } else {
+          const sym = known ? `\\sigma` : `S`;
+          formulaLatex = useFpc
+            ? `$$\\bar{x} \\pm Z_{\\alpha/2} \\frac{` + sym + `}{\\sqrt{n}}\\sqrt{\\frac{N-n}{N-1}}$$`
+            : `$$\\bar{x} \\pm Z_{\\alpha/2} \\frac{` + sym + `}{\\sqrt{n}}$$`;
+        }
+
+        kpis = [
+          { l: `القيمة الحرجة (${useT ? 't' : 'Z'})`, v: crit.toFixed(3) },
+          { l: `الخطأ المعياري SE`, v: se.toFixed(4) },
+          { l: `الخطأ الأقصى d`, v: d.toFixed(3) },
+          { l: `فترة الثقة`, v: `[${low.toFixed(2)}, ${high.toFixed(2)}]` }
+        ];
+
+        stepsHtml = `
+          <div><strong>1) اختيار التوزيع:</strong> ${useT ? `بما أن <bdi dir="ltr">σ</bdi> مجهولة و <bdi dir="ltr">n = ${n} &lt; 30</bdi> نستخدم توزيع <bdi dir="ltr">t</bdi> بدرجات حرية <bdi dir="ltr">${n - 1}</bdi>.` : `نستخدم <bdi dir="ltr">Z</bdi> لأن ${known ? '<bdi dir="ltr">σ</bdi> معلومة' : '<bdi dir="ltr">n ≥ 30</bdi>'}.`}</div>
+          <div><strong>2) فحص معامل التصحيح:</strong> ${useFpc ? `<bdi dir="ltr">n/N = ${(n / N).toFixed(4)} &gt; 0.05</bdi> ← معامل التصحيح = <bdi dir="ltr">${fpc.toFixed(4)}</bdi>.` : 'لا حاجة لمعامل التصحيح.'}</div>
+          <div><strong>3) الحد الأقصى للخطأ:</strong> <bdi dir="ltr">d = ${crit.toFixed(3)} × ${se.toFixed(4)} = ${d.toFixed(3)}</bdi></div>
+          <div><strong>4) حدود الثقة:</strong> <bdi dir="ltr">${xbar} ± ${d.toFixed(3)} ⇒ [${low.toFixed(2)}, ${high.toFixed(2)}]</bdi></div>
+        `;
+      } else if (mode === 'ci-prop') {
+        const phat = getValNum('in-phat');
+        const n = getValNum('in-n');
+        const N = getValNum('in-N') || 0;
+        const conf = getValStr('in-conf');
+
+        if (isNaN(phat) || isNaN(n) || phat <= 0 || phat >= 1 || n < 2) {
+          showCalcError('تأكد أن نسبة العينة p̂ بين 0 و 1 وحجم العينة n ≥ 2.');
+          return;
+        }
+        if (N > 0 && n > N) {
+          showCalcError('حجم العينة n لا يمكن أن يكون أكبر من حجم المجتمع N.');
+          return;
+        }
+
+        const crit = zCritFromConf(conf);
+        const qhat = 1 - phat;
+        const useFpc = N > 0 && (n / N) > 0.05;
+        const fpc = useFpc ? Math.sqrt((N - n) / (N - 1)) : 1;
+        const se = Math.sqrt((phat * qhat) / n) * fpc;
+        const d = crit * se;
+        const low = Math.max(0, phat - d);
+        const high = Math.min(1, phat + d);
+
+        badgeText = useFpc ? `فترة الثقة للنسبة + معامل تصحيح` : `فترة الثقة للنسبة`;
+        formulaLatex = useFpc
+          ? `$$\\hat{p} \\pm Z_{\\alpha/2}\\sqrt{\\frac{\\hat{p}\\hat{q}}{n}}\\sqrt{\\frac{N-n}{N-1}}$$`
+          : `$$\\hat{p} \\pm Z_{\\alpha/2}\\sqrt{\\frac{\\hat{p}\\hat{q}}{n}}$$`;
+
+        kpis = [
+          { l: `قيمة Z`, v: crit.toFixed(3) },
+          { l: `الخطأ المعياري`, v: se.toFixed(4) },
+          { l: `الخطأ الأقصى d`, v: d.toFixed(4) },
+          { l: `فترة الثقة`, v: `[${low.toFixed(3)}, ${high.toFixed(3)}]` }
+        ];
+
+        stepsHtml = `
+          <div><strong>1) حساب الخطأ المعياري:</strong> <bdi dir="ltr">σ<sub>p̂</sub> = √(${phat}×${qhat.toFixed(3)}/${n})${useFpc ? ' × ' + fpc.toFixed(4) : ''} = ${se.toFixed(4)}</bdi></div>
+          <div><strong>2) الحد الأقصى للخطأ:</strong> <bdi dir="ltr">d = ${crit} × ${se.toFixed(4)} = ${d.toFixed(4)}</bdi></div>
+          <div><strong>3) فترة الثقة للنسبة:</strong> <bdi dir="ltr">[${low.toFixed(3)}, ${high.toFixed(3)}]</bdi></div>
+        `;
+      } else if (mode === 'size-mean') {
+        const sigma = getValNum('in-sigma');
+        const d = getValNum('in-d');
+        const N = getValNum('in-N') || 0;
+        const conf = getValStr('in-conf');
+
+        if (isNaN(sigma) || isNaN(d) || sigma <= 0 || d <= 0) {
+          showCalcError('تأكد أن الانحراف المعياري σ > 0 والخطأ d > 0.');
+          return;
+        }
+
+        const z = zCritFromConf(conf);
+        const n0Raw = Math.pow((z * sigma) / d, 2);
+        const n0Ceil = Math.ceil(n0Raw);
+        const hasN = N > 0;
+        const nFinalRaw = hasN ? (n0Raw / (1 + n0Raw / N)) : n0Raw;
+        const nFinalCeil = Math.ceil(nFinalRaw);
+
+        badgeText = hasN ? `حجم العينة للمتوسط (مجتمع محدود N=${N})` : `حجم العينة للمتوسط (مجتمع كبير)`;
+        formulaLatex = hasN
+          ? `$$n_0 = \\left(\\frac{Z_{\\alpha/2}\\sigma}{d}\\right)^2, \\qquad n = \\frac{n_0}{1 + \\frac{n_0}{N}}$$`
+          : `$$n_0 = \\left(\\frac{Z_{\\alpha/2}\\sigma}{d}\\right)^2$$`;
+
+        kpis = [
+          { l: `قيمة Z`, v: z.toFixed(3) },
+          { l: `حجم العينة المبدئي n₀`, v: `${n0Raw.toFixed(2)} → ${n0Ceil}` },
+          { l: `الحجم النهائي المطلوب n`, v: `${nFinalCeil}` }
+        ];
+
+        stepsHtml = `
+          <div><strong>1) حساب <bdi dir="ltr">n₀</bdi>:</strong> <bdi dir="ltr">n₀ = ((${z} × ${sigma}) / ${d})² = ${n0Raw.toFixed(2)} ≈ ${n0Ceil}</bdi></div>
+          ${hasN ? `<div><strong>2) تعديل المجتمع المحدود:</strong> <bdi dir="ltr">n = ${n0Raw.toFixed(2)} / (1 + ${n0Raw.toFixed(2)}/${N}) = ${nFinalRaw.toFixed(2)} ≈ ${nFinalCeil}</bdi></div>` : `<div><strong>2)</strong> بما أن المجتمع كبير/غير محدود، الحجم المطلوب هو <bdi dir="ltr">${n0Ceil}</bdi>.</div>`}
+        `;
+      } else if (mode === 'size-prop') {
+        const phat = getValNum('in-phat');
+        const d = getValNum('in-d');
+        const N = getValNum('in-N') || 0;
+        const conf = getValStr('in-conf');
+
+        if (isNaN(phat) || isNaN(d) || phat <= 0 || phat >= 1 || d <= 0) {
+          showCalcError('تأكد أن p̂ بين 0 و 1 والخطأ المسموح d > 0.');
+          return;
+        }
+
+        const z = zCritFromConf(conf);
+        const qhat = 1 - phat;
+        const n0Raw = Math.pow(z / d, 2) * phat * qhat;
+        const n0Ceil = Math.ceil(n0Raw);
+        const hasN = N > 0;
+        const nFinalRaw = hasN ? (n0Raw / (1 + n0Raw / N)) : n0Raw;
+        const nFinalCeil = Math.ceil(nFinalRaw);
+
+        badgeText = hasN ? `حجم العينة للنسبة (مجتمع محدود N=${N})` : `حجم العينة للنسبة (مجتمع كبير)`;
+        formulaLatex = hasN
+          ? `$$n_0 = \\left(\\frac{Z_{\\alpha/2}}{d}\\right)^2 \\hat{p}\\hat{q}, \\qquad n = \\frac{n_0}{1 + \\frac{n_0}{N}}$$`
+          : `$$n_0 = \\left(\\frac{Z_{\\alpha/2}}{d}\\right)^2 \\hat{p}\\hat{q}$$`;
+
+        kpis = [
+          { l: `قيمة Z`, v: z.toFixed(3) },
+          { l: `حجم العينة المبدئي n₀`, v: `${n0Raw.toFixed(2)} → ${n0Ceil}` },
+          { l: `الحجم النهائي المطلوب n`, v: `${nFinalCeil}` }
+        ];
+
+        stepsHtml = `
+          <div><strong>1) حساب <bdi dir="ltr">n₀</bdi>:</strong> <bdi dir="ltr">n₀ = (${z} / ${d})² × ${phat} × ${qhat.toFixed(3)} = ${n0Raw.toFixed(2)} ≈ ${n0Ceil}</bdi></div>
+          ${hasN ? `<div><strong>2) تعديل المجتمع المحدود:</strong> <bdi dir="ltr">n = ${n0Raw.toFixed(2)} / (1 + ${n0Raw.toFixed(2)}/${N}) = ${nFinalRaw.toFixed(2)} ≈ ${nFinalCeil}</bdi></div>` : `<div><strong>2)</strong> بما أن المجتمع كبير، الحجم المطلوب هو <bdi dir="ltr">${n0Ceil}</bdi>.</div>`}
+        `;
+      }
+
+      badge.textContent = badgeText;
+      formulaBox.textContent = formulaLatex;
+      renderMathIn(formulaBox);
+
+      kpiBox.innerHTML = kpis.map(function (k) {
+        return `<div class="kpi-box"><div class="kpi-label">${k.l}</div><div class="kpi-value">${k.v}</div></div>`;
+      }).join('');
+
+      stepsBox.innerHTML = stepsHtml;
+      renderMathIn(stepsBox);
+    }
+
+    // =========================================================================
+    // CLT & CONFIDENCE VISUALIZER (DEDICATED DUAL-INPUT SYNC)
+    // =========================================================================
+    function syncVizNFromSlider(val) {
+      const num = document.getElementById('viz-n-num');
+      if (num) num.value = val;
+      updateCltVisualizer();
+    }
+    function syncVizNFromNumber(val) {
+      const clamped = Math.max(4, Math.min(400, parseInt(val, 10) || 4));
+      const rng = document.getElementById('viz-n-range');
+      if (rng) rng.value = clamped;
+      updateCltVisualizer();
+    }
+    function syncVizSigmaFromSlider(val) {
+      const num = document.getElementById('viz-sigma-num');
+      if (num) num.value = val;
+      updateCltVisualizer();
+    }
+    function syncVizSigmaFromNumber(val) {
+      const clamped = Math.max(5, Math.min(60, parseInt(val, 10) || 5));
+      const rng = document.getElementById('viz-sigma-range');
+      if (rng) rng.value = clamped;
+      updateCltVisualizer();
+    }
+
+    function updateCltVisualizer() {
+      const nEl = document.getElementById('viz-n-num');
+      const sigEl = document.getElementById('viz-sigma-num');
+      const confEl = document.getElementById('viz-conf');
+      const svg = document.getElementById('clt-svg');
+      if (!nEl || !sigEl || !confEl || !svg) return;
+
+      const n = Math.max(4, Math.min(400, parseFloat(nEl.value) || 64));
+      const sigma = Math.max(5, Math.min(60, parseFloat(sigEl.value) || 20));
+      const zCrit = parseFloat(confEl.value) || 1.96;
+
+      appState.viz = { n: n, sigma: sigma, z: confEl.value };
+
+      const se = sigma / Math.sqrt(n);
+      const d = zCrit * se;
+      const variance = se * se;
+
+      const nRead = document.getElementById('viz-n-readout');
+      const sRead = document.getElementById('viz-sigma-readout');
+      const seEl = document.getElementById('viz-se');
+      const dEl = document.getElementById('viz-d');
+      const varEl = document.getElementById('viz-var');
+      const cltEl = document.getElementById('viz-clt-status');
+
+      if (nRead) nRead.textContent = n;
+      if (sRead) sRead.textContent = sigma;
+      if (seEl) seEl.textContent = se.toFixed(3);
+      if (dEl) dEl.textContent = d.toFixed(3);
+      if (varEl) varEl.textContent = variance.toFixed(3);
+      if (cltEl) cltEl.textContent = n >= 30 ? `كبيرة (n ≥ 30) ← توزيع Z` : `صغيرة (n < 30) ← انتبه لـ t`;
+
+      // Render SVG Normal Curves centered at 0 (range -90 to +90)
+      const W = 720, H = 240, padX = 40, padTop = 20, baseY = 205;
+      const xMin = -90, xMax = 90;
+      const mapX = function (x) { return padX + ((x - xMin) / (xMax - xMin)) * (W - 2 * padX); };
+
+      const gauss = function (x, sd) {
+        return (1 / (sd * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow(x / sd, 2));
+      };
+
+      const peakSampling = gauss(0, se);
+      const maxH = baseY - padTop;
+      const scaleY = function (density) {
+        // Clamp visual scaling smoothly while showing relative narrowing
+        const refPeak = Math.max(peakSampling, gauss(0, 5));
+        return baseY - (density / refPeak) * maxH * 0.92;
+      };
+
+      // Population curve (normalized slightly for visibility against sharp sampling curve)
+      let popPts = [];
+      let sampPts = [];
+      let shadePts = [];
+
+      for (let x = xMin; x <= xMax; x += 1.5) {
+        const px = mapX(x).toFixed(1);
+        const pyPop = scaleY(gauss(x, sigma)).toFixed(1);
+        const pySamp = scaleY(gauss(x, se)).toFixed(1);
+        popPts.push(`${px},${pyPop}`);
+        sampPts.push(`${px},${pySamp}`);
+        if (x >= -d && x <= d) {
+          shadePts.push(`${px},${pySamp}`);
+        }
+      }
+
+      const dLeftX = mapX(-d).toFixed(1);
+      const dRightX = mapX(d).toFixed(1);
+      const centerX = mapX(0).toFixed(1);
+      const shadePolygon = shadePts.length > 1
+        ? `${dLeftX},${baseY} ` + shadePts.join(' ') + ` ${dRightX},${baseY}`
+        : '';
+
+      svg.innerHTML = `
+        <line x1="${padX}" y1="${baseY}" x2="${W - padX}" y2="${baseY}" stroke="var(--outline)" stroke-width="1.5" />
+        <line x1="${centerX}" y1="${padTop}" x2="${centerX}" y2="${baseY}" stroke="var(--outline-variant)" stroke-dasharray="4 4" stroke-width="1" />
+        ${shadePolygon ? `<polygon points="${shadePolygon}" fill="var(--data-2)" fill-opacity="0.28" />` : ''}
+        <polyline fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="5 4" points="${popPts.join(' ')}" />
+        <polyline fill="none" stroke="var(--data-1)" stroke-width="3" points="${sampPts.join(' ')}" />
+        <line x1="${dLeftX}" y1="${baseY - 40}" x2="${dLeftX}" y2="${baseY + 4}" stroke="var(--data-2)" stroke-width="2" />
+        <line x1="${dRightX}" y1="${baseY - 40}" x2="${dRightX}" y2="${baseY + 4}" stroke="var(--data-2)" stroke-width="2" />
+        <text x="${centerX}" y="${baseY + 18}" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-family="var(--font-mono)">μ (المركز)</text>
+        <text x="${dLeftX}" y="${baseY + 18}" text-anchor="middle" fill="var(--tertiary)" font-size="11" font-family="var(--font-mono)">-d (-${d.toFixed(1)})</text>
+        <text x="${dRightX}" y="${baseY + 18}" text-anchor="middle" fill="var(--tertiary)" font-size="11" font-family="var(--font-mono)">+d (+${d.toFixed(1)})</text>
+      `;
+    }
+
+    // =========================================================================
+    // INTERACTIVE EXAM SELF-CHECK QUIZ
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: 'q1',
+        chapter: `الفصل الأول · توزيع ذو الحدين`,
+        prompt: `إذا تكررت تجربة عشوائية n = 10 مرات مستقلة باحتمال نجاح p = 0.4 في كل مرة، فإن التوقع الرياضي E(X) والتباين V(X) يساويان:`,
+        options: [
+          `E(X) = 4 , V(X) = 2.4`,
+          `E(X) = 4 , V(X) = 4`,
+          `E(X) = 2.4 , V(X) = 4`,
+          `E(X) = 6 , V(X) = 2.4`
+        ],
+        correct: 0,
+        explain: `الأكاديمي: في توزيع ذو الحدين E(X) = np = 10(0.4) = 4، والتباين V(X) = npq = 10(0.4)(0.6) = 2.4. بالعامية: متوسط ذو الحدين np وتباينه npq واضربهم في بعض تطلع علطول.`
+      },
+      {
+        id: 'q2',
+        chapter: `الفصل الثاني · المعاينة الطبقية (مثال 6)`,
+        prompt: `مجتمع غير متجانس حجمه 5,000 فرد، فيه طبقة B حجمها 1,500 فرد. إذا أردنا سحب عينة طبقية متناسبة حجمها 50 فرداً، فكم فرداً نختار من الطبقة B؟`,
+        options: [
+          `20 فرداً`,
+          `15 فرداً`,
+          `10 أفراد`,
+          `8 أفراد`
+        ],
+        correct: 1,
+        explain: `الأكاديمي: n_B = n × (N_B / N) = 50 × (1500 / 5000) = 15 فرداً. بالعامية: اقسم حجم الطبقة على المجتمع الكلي واضرب في حجم العينة المطلوب.`
+      },
+      {
+        id: 'q3',
+        chapter: `الفصل الثاني · أخطاء المعاينة`,
+        prompt: `أي العبارات التالية صحيحة بخصوص خطأ التحيز (Bias Error)؟`,
+        options: [
+          `يزول تلقائياً بمجرد زيادة حجم العينة n`,
+          `يقاس بالخطأ المعياري SE`,
+          `ينتج عن الاختيار غير العشوائي ولا يزول بزيادة حجم العينة وحدها`,
+          `يظهر فقط في العينات الطبقية`
+        ],
+        correct: 2,
+        explain: `الأكاديمي: خطأ التحيز ينشأ عندما لا تُختار المفردات بالصدفة العشوائية، ولذلك لا يعالجه زيادة حجم العينة؛ أما خطأ المعاينة العشوائي فهو الذي يقل بزيادة n ويقاس بـ SE.`
+      },
+      {
+        id: 'q4',
+        chapter: `الفصل الثاني · اختيار القانون (Z مقابل t)`,
+        prompt: `سُحبت عينة حجمها n = 16 من مجتمع يتبع التوزيع الطبيعي تباينه مجهول، وكان الانحراف المعياري للعينة S = 4. ما التوزيع المستخدم لاختبار أو حساب احتمال المتوسط؟`,
+        options: [
+          `التوزيع الطبيعي المعياري Z`,
+          `توزيع t بدرجات حرية 15`,
+          `توزيع كاي تربيع χ² بدرجات حرية 16`,
+          `توزيع t بدرجات حرية 16`
+        ],
+        correct: 1,
+        explain: `الأكاديمي: الحالة الخاصة الثالثة: المجتمع طبيعي، σ مجهولة، و n < 30 ← نستخدم T = (X̄ - μ)/(S/√n) ~ t_(n-1) أي بدرجات حرية 15. بالعامية: σ مش معانا و n أقل من 30 ← يبقى t بدرجات حرية n-1!`
+      },
+      {
+        id: 'q5',
+        chapter: `الفصل الثاني · معامل التصحيح للمجتمع المحدود`,
+        prompt: `مجتمع حجمه N = 12,000، متوسطه 100 وانحرافه 60. إذا سُحبت عينة حجمها n = 900 (بدون إرجاع)، هل نستخدم معامل التصحيح؟ وما قيمة الخطأ المعياري تقريباً؟`,
+        options: [
+          `لا نستخدمه، والخطأ المعياري = 2`,
+          `نعم نستخدمه لأن n/N = 7.5% > 5%، والخطأ المعياري ≈ 1.9236`,
+          `نعم نستخدمه، والخطأ المعياري = 6`,
+          `لا نستخدمه لأن n ≥ 30`
+        ],
+        correct: 1,
+        explain: `الأكاديمي (تمرين 3 بالكتاب): 900 / 12000 = 0.075 > 0.05 ← نطبق معامل التصحيح: (60/√900) × √((12000-900)/(12000-1)) = 2 × 0.9618 = 1.9236.`
+      },
+      {
+        id: 'q6',
+        chapter: `الفصل الثاني · توزيع تباين العينة`,
+        prompt: `لدراسة النسبة بين تبايني مجتمعين طبيعيين مستقلين S₁² / S₂²، فإن إحصاءة الاختبار تتبع:`,
+        options: [
+          `توزيع كاي تربيع χ²`,
+          `توزيع t بدرجات حرية n₁ + n₂ - 2`,
+          `توزيع F بدرجات حرية (n₁ - 1 , n₂ - 1)`,
+          `التوزيع الطبيعي المعياري Z`
+        ],
+        correct: 2,
+        explain: `الأكاديمي: عند مقارنة تبايني مجتمعين طبيعيين مستقلين فإن F = (S₁²/σ₁²)/(S₂²/σ₂²) يتبع توزيع F بدرجات حرية (n₁-1, n₂-1). بالعامية: نسبة بين تباينين = توزيع F علطول؛ تباين واحد = كاي تربيع.`
+      },
+      {
+        id: 'q7',
+        chapter: `الفصل الثالث · خصائص المقدّر`,
+        prompt: `يُقال إن المقدّر متقارب/متسق (Convergent) نحو معلمة المجتمع عندما:`,
+        options: [
+          `يكون تباينه أكبر من أي مقدّر آخر`,
+          `يتساوى توقعه مع المعلمة ويؤول تباينه إلى الصفر عندما n → ∞`,
+          `تكون العينة أصغر من 30`,
+          `يكون الخطأ الأقصى d مساوياً للصفر عند n = 10`
+        ],
+        correct: 1,
+        explain: `الأكاديمي: يتقارب المقدّر إذا كان E(θ̂) = θ و V(θ̂) = σ²/n → 0 عندما n → ∞. بالعامية: كل ما تكبر حجم العينة الغلط يقرب من الصفر.`
+      },
+      {
+        id: 'q8',
+        chapter: `الفصل الثالث · حجم العينة للمتوسط`,
+        prompt: `يرغب باحث في تقدير متوسط الأجر الأسبوعي لآلاف العمال بخطأ لا يتجاوز ±$20 وبدرجة ثقة 99%، علماً بأن σ = $40. ما الحد الأدنى لحجم العينة المطلوب؟`,
+        options: [
+          `16 عاملاً`,
+          `27 عاملاً`,
+          `62 عاملاً`,
+          `97 عاملاً`
+        ],
+        correct: 1,
+        explain: `الأكاديمي (تمرين 4 بالكتاب): n = (Z_{0.005} × σ / d)² = (2.576 × 40 / 20)² = (5.152)² = 26.54 ≈ 27 عاملاً (مع التقريب للأعلى).`
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const scoreBadge = document.getElementById('quiz-score-badge');
+      if (!container) return;
+
+      let score = 0;
+      container.innerHTML = '';
+
+      QUIZ_DATA.forEach(function (q, idx) {
+        const chosen = appState.quizAnswers[q.id];
+        const isAnswered = chosen !== undefined;
+        if (isAnswered && chosen === q.correct) score += 1;
+
+        const card = document.createElement('div');
+        card.className = 'quiz-card';
+
+        const header = document.createElement('div');
+        header.className = 'example-header';
+        header.innerHTML = `<span class="index-num">Q0${idx + 1}</span><span class="tag-chip tag-chip--petrol">${q.chapter}</span>`;
+        card.appendChild(header);
+
+        const promptEl = document.createElement('p');
+        promptEl.style.margin = '0';
+        promptEl.style.fontWeight = '700';
+        promptEl.textContent = q.prompt;
+        card.appendChild(promptEl);
+
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'quiz-options';
+        q.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt-btn';
+          if (isAnswered) {
+            if (optIdx === q.correct) btn.classList.add('is-correct');
+            else if (optIdx === chosen) btn.classList.add('is-wrong');
+          }
+          btn.textContent = optText;
+          btn.onclick = function () { answerQuiz(q.id, optIdx); };
+          optsWrap.appendChild(btn);
+        });
+        card.appendChild(optsWrap);
+
+        const exp = document.createElement('div');
+        exp.className = 'quiz-explanation' + (isAnswered ? ' open' : '');
+        exp.innerHTML = `<strong>${isAnswered ? (chosen === q.correct ? 'إجابة صحيحة!' : 'إجابة غير دقيقة — راجع الحل:') : ''}</strong><div>${q.explain}</div>`;
+        card.appendChild(exp);
+
+        container.appendChild(card);
+      });
+
+      if (scoreBadge) {
+        scoreBadge.textContent = `النتيجة: ${score} / ${QUIZ_DATA.length}`;
+      }
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      saveState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'اضغط مرة أخرى للتأكيد';
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'إعادة ضبط الاختبار';
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      saveState();
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', async function () {
+      await loadState();
+
+      // Restore mode
+      switchMode(appState.activeTab || 'academic');
+      updateMasteryUI();
+
+      // Restore visualizer inputs
+      const nRng = document.getElementById('viz-n-range');
+      const nNum = document.getElementById('viz-n-num');
+      const sRng = document.getElementById('viz-sigma-range');
+      const sNum = document.getElementById('viz-sigma-num');
+      const confSel = document.getElementById('viz-conf');
+      if (nRng && nNum && sRng && sNum && confSel) {
+        nRng.value = appState.viz.n;
+        nNum.value = appState.viz.n;
+        sRng.value = appState.viz.sigma;
+        sNum.value = appState.viz.sigma;
+        confSel.value = appState.viz.z;
+      }
+
+      renderScenarioInputs();
+      runCalculator();
+      updateCltVisualizer();
+      renderQuiz();
+
+      // Render KaTeX across entire page
+      renderMathIn(document.body);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
